@@ -39,7 +39,7 @@ New race simulations can be built using the **included Claude skill** (`referenc
 | `.zwo` | Zwift |
 | `.mrc` | TrainerRoad |
 | `.erg` | Any ERG-compatible app |
-| `.fit` | Garmin / Wahoo *(in progress)* |
+| `.fit` | Garmin / Wahoo |
 
 ---
 
