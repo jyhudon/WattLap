@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── WattLap "Ultralight Adventure" Design Tokens ──────────────────────── */
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-3xl: calc(var(--radius) + 12px);
+    --radius-4xl: calc(var(--radius) + 16px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Nature-inspired 7-zone power palette (Canadian Maple Autumn) */
+    --color-zone-1: #5A7256;
+    --color-zone-2: #8B7355;
+    --color-zone-3: #B8904A;
+    --color-zone-4: #D4A206;
+    --color-zone-5: #C47233;
+    --color-zone-6: #A31F00;
+    --color-zone-7: #6F1000;
+}
+
+/* ─── Earthy Monochrome Palette ─────────────────────────────────────────── */
+
+:root {
+    --radius: 0.25rem;
+    --background: #352D27;
+    --foreground: #F1F5F9;
+    --card: #524D48;
+    --card-foreground: #F1F5F9;
+    --popover: #524D48;
+    --popover-foreground: #F1F5F9;
+    --primary: #C5BCA1;
+    --primary-foreground: #352D27;
+    --secondary: #524D48;
+    --secondary-foreground: #F1F5F9;
+    --muted: #524D48;
+    --muted-foreground: #8B7355;
+    --accent: #C5BCA1;
+    --accent-foreground: #352D27;
+    --destructive: #A31F00;
+    --border: #8B7355;
+    --input: #8B7355;
+    --ring: #C5BCA1;
+    --chart-1: #8B7355;
+    --chart-2: #B8904A;
+    --chart-3: #D4A206;
+    --chart-4: #C47233;
+    --chart-5: #A31F00;
+    --sidebar: #524D48;
+    --sidebar-foreground: #F1F5F9;
+    --sidebar-primary: #C5BCA1;
+    --sidebar-primary-foreground: #352D27;
+    --sidebar-accent: #524D48;
+    --sidebar-accent-foreground: #F1F5F9;
+    --sidebar-border: #8B7355;
+    --sidebar-ring: #C5BCA1;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(197, 188, 161, 0.03) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+}
+
+/* ─── Font Utility Classes ───────────────────────────────────────────────── */
+
+.font-heading {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* ─── Card Glow Effect (Earthy) ──────────────────────────────────────────── */
+
+.card-glow {
+  box-shadow: inset 0 1px 0 rgba(197, 188, 161, 0.1);
+}
+
+/* ─── Stagger Animation ─────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 400ms ease-out forwards;
+  opacity: 0;
+}
+
+/* ─── Chart sector build animation ───────────────────────────────────────── */
+
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+/* ─── Difficulty segment colors (earthy zone tints) ──────────────────────── */
+
+.difficulty-l1 { --segment-color: #8B7355; }
+.difficulty-l2 { --segment-color: #D4A206; }
+.difficulty-l3 { --segment-color: #A31F00; }
+
+/* ─── Ghost Button Base ──────────────────────────────────────────────────── */
+
+.ghost-btn {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid #C5BCA1;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  transition: all 150ms ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ghost-btn:hover {
+  background: #C5BCA1;
+  color: #352D27;
+}
+
+.ghost-btn:active {
+  transform: scale(0.98);
+}
+
+.ghost-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ghost-btn:disabled:hover {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+/* ─── MPA Battery Component ──────────────────────────────────────────────── */
+
+.mpa-battery {
+  width: 48px;
+  height: 12px;
+  background: rgba(82, 77, 72, 0.6);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(139, 115, 85, 0.3);
+}
+
+.mpa-battery-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 300ms ease;
+}
+
+.mpa-battery-high { background: #5A7256; }
+.mpa-battery-mid { background: #D4A206; }
+.mpa-battery-low { background: #A31F00; }
+.mpa-battery-critical { background: #6F1000; }
+
+/* ─── Scrollbar styling (earthy) ─────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B7355;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5BCA1;
+}

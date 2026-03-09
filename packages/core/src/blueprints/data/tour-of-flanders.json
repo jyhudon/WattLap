@@ -1,0 +1,1069 @@
+{
+  "schema_version": "1.1",
+  "race_name": "Tour of Flanders",
+  "edition": 2025,
+  "category": "WT",
+  "total_distance_km": 268.9,
+  "total_elevation_gain_m": 2261,
+  "start_city": "Brugge",
+  "finish_city": "Oudenaarde",
+  "race_type": "one_day_classic",
+  "winner_time_min": 359,
+  "primary_feature_type": "short_climb",
+  "surface_character": "Cobbled climbs define this race. 16 hellingen on narrow, uneven kasseien with gradients from 4% to 22%. Flat cobble sectors between climbs add sustained vibration fatigue.",
+  "notes": "The Ronde is decided on the final Oude Kwaremont–Paterberg combination 13–17 km from the finish. Repeatability over 6+ hours is the entry ticket; explosive power on 20% cobbled ramps is the winning hand.",
+  "difficulty_levels": {
+    "description": "XERT focus duration profiles for three rider archetypes across the 6-sector Tour of Flanders structure. Focus durations decrease from Sector 1 (endurance pacing) to Sector 6 (maximal sprint).",
+    "profiles": {
+      "endurance": {
+        "label": "Endurance Ronde",
+        "rider_archetype": "Amateur endurance rider. Aerobic base focus. Conserve HIE on every climb. Ride the Kwaremont at tempo, survive the Paterberg seated.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 3600,
+            "focus_label": "Endurance"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 1200,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 900,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 480,
+            "focus_label": "Climber"
+          }
+        ]
+      },
+      "race_prep": {
+        "label": "Race Prep Ronde",
+        "rider_archetype": "Competitive age-group racer. Threshold exposure on Kwaremont passages. Controlled VO2max surges on Koppenberg and Paterberg. Anaerobic reserve for finale only.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 900,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 360,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 240,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 180,
+            "focus_label": "Puncheur"
+          }
+        ]
+      },
+      "full_gas": {
+        "label": "Full Gas Ronde",
+        "rider_archetype": "WorldTour elite simulation. Race-accurate power demands. Maximum HIE depletion on Koppenberg and final Paterberg. Mirrors Pogacar 2025 execution.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 1200,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 360,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 200,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 120,
+            "focus_label": "Puncheur"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 60,
+            "focus_label": "Attacker"
+          }
+        ]
+      }
+    }
+  },
+  "sectors": [
+    {
+      "id": 1,
+      "name": "The Bruges Truce",
+      "description": "109 km of flat Flemish roads from Brugge to the first cobble sector at Doorn. Breakaway formation, positioning, zero selection.",
+      "km_start": 0,
+      "km_end": 109,
+      "duration_min": 61,
+      "race_proportion": 0.17,
+      "baseline_IF": 0.72,
+      "character": "Pure endurance pacing. Flat, sheltered roads. Team train formation. No physiological stress beyond steady aerobic output.",
+      "ds_message": "Controlled rollout. Establish team train. Eat and hydrate every 20 minutes. Cover the break cheaply — maximum two riders in any early move.",
+      "summary_counts": {
+        "features_count": 1,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 0,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S1_F1",
+          "name": "neutral_start",
+          "feature_type": "neutral_start",
+          "surface": "paved",
+          "length_km": 8,
+          "km_in_race": 0,
+          "duration_range_min": [
+            10,
+            10
+          ],
+          "typical_IF": 0.7,
+          "peak_IF": 0.8,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 49,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.164,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Controlled rollout. No efforts. Establish team position. Eat and check equipment.",
+          "intensity_model": {
+            "type": "IF_ramp",
+            "start_IF": 0.6,
+            "end_IF": 0.8
+          },
+          "always_include": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Flemish Awakening",
+      "description": "First cobble sector through to the Molenberg. The race stirs awake — Doorn cobbles, first Kwaremont passage, Eikenberg, Wolvenberg wall, and Molenberg in rapid succession.",
+      "km_start": 109,
+      "km_end": 157.9,
+      "duration_min": 54,
+      "race_proportion": 0.15,
+      "baseline_IF": 0.82,
+      "character": "Tempo rises sharply. Positioning critical on narrow approaches. Short recovery gaps between climbs. Domestiques shelter leaders through flat cobble sectors.",
+      "ds_message": "Stay top 30. Ride the Kwaremont at tempo — do not attack on first passage. Cover positioning through Eikenberg and Wolvenberg. Leaders never in the wind.",
+      "summary_counts": {
+        "features_count": 8,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 4,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S2_F1",
+          "name": "Doorn",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 1.65,
+          "km_in_race": 109,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.85,
+          "peak_IF": 0.95,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 72,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.065,
+          "gap_to_next_min": [
+            8,
+            12
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "First cobbles of the day. Ride near the front to avoid splits and crashes at the back of the peloton.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F2",
+          "name": "Oude Kwaremont (1st passage)",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 2.2,
+          "km_in_race": 126.8,
+          "elevation_gain_m": 88,
+          "gradient_avg_pct": 4,
+          "gradient_max_pct": 11.6,
+          "duration_range_min": [
+            5,
+            7
+          ],
+          "typical_IF": 0.92,
+          "peak_IF": 1.1,
+          "peak_surge_duration_s": [
+            20,
+            45
+          ],
+          "typical_xssr": 85,
+          "intensity_modifiers": [
+            "wet_risk",
+            "first_passage"
+          ],
+          "sector_proportion": 0.111,
+          "gap_to_next_min": [
+            5,
+            8
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Reconnaissance passage only. Ride at controlled tempo in the first 30 wheels. Note the 11.6% cobbled ramp at mid-climb — this is where we attack on the final passage.",
+          "historical_significance": "The Oude Kwaremont is Flanders' longest climb at 2.2 km. Tackled three times; the final passage decides the race.",
+          "always_include": true
+        },
+        {
+          "id": "S2_F3",
+          "name": "Eikenberg",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 1.2,
+          "km_in_race": 140.8,
+          "elevation_gain_m": 62,
+          "gradient_avg_pct": 5.2,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.065,
+          "gap_to_next_min": [
+            2,
+            4
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Narrow cobbled climb — hold position. Do not burn matches responding to early attacks here.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F4",
+          "name": "Holleweg",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 1.1,
+          "km_in_race": 148,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.85,
+          "peak_IF": 0.95,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 72,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.046,
+          "gap_to_next_min": [
+            0,
+            1
+          ],
+          "continuous_with_next": true,
+          "tactical_note": "Flat cobbles linking to Wolvenberg. Maintain momentum — the wall is immediate.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F5",
+          "name": "Wolvenberg",
+          "feature_type": "wall",
+          "surface": "cobble",
+          "length_km": 0.645,
+          "km_in_race": 147.9,
+          "elevation_gain_m": 51,
+          "gradient_avg_pct": 7.9,
+          "gradient_max_pct": 17.3,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 1.05,
+          "peak_IF": 1.35,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 110,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.028,
+          "gap_to_next_min": [
+            1,
+            3
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "First wall of the day. 17.3% maximum gradient sorts the peloton. Gear down early and stay seated if possible.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F6",
+          "name": "Karel Martelstraat",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 1.2,
+          "km_in_race": 149.2,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.85,
+          "peak_IF": 0.95,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 72,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.046,
+          "gap_to_next_min": [
+            1,
+            2
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Flat cobbles. Recover from Wolvenberg while maintaining group contact.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F7",
+          "name": "Jagerij",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 0.8,
+          "km_in_race": 152,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 0.85,
+          "peak_IF": 0.95,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 72,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.028,
+          "gap_to_next_min": [
+            2,
+            4
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Short cobbles. Stay near the front — the Molenberg is approaching.",
+          "always_include": false
+        },
+        {
+          "id": "S2_F8",
+          "name": "Molenberg",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 0.463,
+          "km_in_race": 157.9,
+          "elevation_gain_m": 32,
+          "gradient_avg_pct": 7,
+          "gradient_max_pct": 14.2,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 1,
+          "peak_IF": 1.25,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.028,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Punchy cobbled climb. 14.2% maximum. By the summit 50+ riders have been shed from the peloton.",
+          "always_include": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Ardennes Grinder",
+      "description": "Paddestraat through the second Kwaremont-Paterberg passage. Sustained difficulty mid-race — six climbs in 52 km including the first race-defining attacks.",
+      "km_start": 157.9,
+      "km_end": 214.6,
+      "duration_min": 65,
+      "race_proportion": 0.18,
+      "baseline_IF": 0.85,
+      "character": "Extended above-threshold. Relentless succession of climbs with short recovery. Helpers exhausted. Second Kwaremont historically triggers the first race-defining attacks.",
+      "ds_message": "Use last two helpers for pacing through Paddestraat and Berendries. Leaders ride own rhythm. On second Kwaremont: respond to top 5 favourites immediately. First Paterberg: follow wheels, do not lead.",
+      "summary_counts": {
+        "features_count": 7,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 1,
+        "climb_count": 6,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S3_F1",
+          "name": "Paddestraat",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 2.3,
+          "km_in_race": 162.8,
+          "duration_range_min": [
+            4,
+            6
+          ],
+          "typical_IF": 0.88,
+          "peak_IF": 1,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 77,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.077,
+          "gap_to_next_min": [
+            3,
+            5
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Longest flat cobble sector at 2.3 km. Teams drive tempo here to shatter the field before the climbing block.",
+          "always_include": false
+        },
+        {
+          "id": "S3_F2",
+          "name": "Berendries",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.94,
+          "km_in_race": 172.3,
+          "elevation_gain_m": 66,
+          "gradient_avg_pct": 7,
+          "gradient_max_pct": 12.3,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.98,
+          "peak_IF": 1.2,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 96,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.038,
+          "gap_to_next_min": [
+            1,
+            2
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Paved — good surface for attacks. High tempo expected from lead teams. Respond but do not initiate.",
+          "always_include": false
+        },
+        {
+          "id": "S3_F3",
+          "name": "Valkenberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.54,
+          "km_in_race": 174.9,
+          "elevation_gain_m": 44,
+          "gradient_avg_pct": 8.1,
+          "gradient_max_pct": 12.8,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 1,
+          "peak_IF": 1.25,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.023,
+          "gap_to_next_min": [
+            6,
+            10
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Quick punch after Berendries. 12.8% max. Riders who lost contact on Berendries will not rejoin.",
+          "always_include": false
+        },
+        {
+          "id": "S3_F4",
+          "name": "Berg Ten Houte",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 1.1,
+          "km_in_race": 195.2,
+          "elevation_gain_m": 66,
+          "gradient_avg_pct": 6,
+          "gradient_max_pct": 21,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.3,
+          "peak_surge_duration_s": [
+            10,
+            25
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.038,
+          "gap_to_next_min": [
+            3,
+            5
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Deceptive climb — 21% maximum gradient on cobbles. Major crash risk when wet. Hold the inside line.",
+          "always_include": false
+        },
+        {
+          "id": "S3_F5",
+          "name": "Nieuwe Kruisberg/Hotond",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 2.7,
+          "km_in_race": 204.7,
+          "elevation_gain_m": 108,
+          "gradient_avg_pct": 4,
+          "gradient_max_pct": 8.5,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            6,
+            8
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.1,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.108,
+          "gap_to_next_min": [
+            2,
+            4
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Long paved drag before the second Kwaremont. Use this to recover and position — do not burn energy on the gradient.",
+          "always_include": false
+        },
+        {
+          "id": "S3_F6",
+          "name": "Oude Kwaremont (2nd passage)",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 2.2,
+          "km_in_race": 210.1,
+          "elevation_gain_m": 88,
+          "gradient_avg_pct": 4,
+          "gradient_max_pct": 11.6,
+          "duration_range_min": [
+            5,
+            6
+          ],
+          "typical_IF": 0.98,
+          "peak_IF": 1.2,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 96,
+          "intensity_modifiers": [
+            "wet_risk",
+            "repeated_passage"
+          ],
+          "sector_proportion": 0.085,
+          "gap_to_next_min": [
+            1,
+            2
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Race ignition point. Pogacar attacked here at km 210 in 2025. Be in the first 10 wheels at the base. Respond to all top-5 accelerations on the 11.6% ramp.",
+          "historical_significance": "Second passage of the Kwaremont. Pogacar's first acceleration point in 2023 and 2025 editions.",
+          "always_include": true
+        },
+        {
+          "id": "S3_F7",
+          "name": "Paterberg (1st passage)",
+          "feature_type": "wall",
+          "surface": "cobble",
+          "length_km": 0.36,
+          "km_in_race": 214.6,
+          "elevation_gain_m": 46,
+          "gradient_avg_pct": 12.9,
+          "gradient_max_pct": 20.3,
+          "duration_range_min": [
+            1,
+            1.5
+          ],
+          "typical_IF": 1.15,
+          "peak_IF": 1.6,
+          "peak_surge_duration_s": [
+            30,
+            70
+          ],
+          "typical_xssr": 132,
+          "intensity_modifiers": [
+            "wet_risk",
+            "first_passage"
+          ],
+          "sector_proportion": 0.019,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "20.3% cobbled wall. Follow wheels — do not lead this effort. Save 5% for the final passage where we commit fully.",
+          "historical_significance": "The Paterberg was unpaved until 1986 when a local farmer convinced the council to pave it with cobblestones instead of asphalt.",
+          "always_include": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "The Koppenberg Crucible",
+      "description": "From the Koppenberg through the Taaienberg to the Oude Kruisberg. The elimination zone where 22% cobbled gradients and relentless attacks reduce the race to 5–8 contenders.",
+      "km_start": 214.6,
+      "km_end": 252.2,
+      "duration_min": 65,
+      "race_proportion": 0.18,
+      "baseline_IF": 0.88,
+      "character": "Pivotal selection. Maximum anaerobic demand on the Koppenberg. Short recovery windows. Chase groups form. Contenders separated from pretenders.",
+      "ds_message": "Front 5 wheels into the Koppenberg — non-negotiable. Gear selection critical: 36x30 minimum. If still in the lead group after Taaienberg, we are in the finale. Respond to every acceleration from top 3 favourites.",
+      "summary_counts": {
+        "features_count": 6,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 2,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S4_F1",
+          "name": "Koppenberg",
+          "feature_type": "wall",
+          "surface": "cobble",
+          "length_km": 0.6,
+          "km_in_race": 220.1,
+          "elevation_gain_m": 70,
+          "gradient_avg_pct": 11.6,
+          "gradient_max_pct": 22,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 1.1,
+          "peak_IF": 1.7,
+          "peak_surge_duration_s": [
+            30,
+            90
+          ],
+          "typical_xssr": 121,
+          "intensity_modifiers": [
+            "wet_risk",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.031,
+          "gap_to_next_min": [
+            3,
+            5
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "22% on narrow uneven cobbles. Chains snap, riders crash, gaps form that never close. Front 5 wheels at the base. Smooth cadence — any stall on this gradient means walking.",
+          "historical_significance": "The steepest and most brutal climb in the race. Dropped from the parcours several times for being too dangerous. The narrow road with high banking creates a natural amphitheatre.",
+          "always_include": false
+        },
+        {
+          "id": "S4_F2",
+          "name": "Steenbeekdries",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 228.3,
+          "elevation_gain_m": 34,
+          "gradient_avg_pct": 3.1,
+          "gradient_max_pct": 7.6,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.9,
+          "peak_IF": 1.05,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 81,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.038,
+          "gap_to_next_min": [
+            0,
+            1
+          ],
+          "continuous_with_next": true,
+          "tactical_note": "False flat recovery. Soft-pedal where possible — the Taaienberg is minutes away.",
+          "always_include": false
+        },
+        {
+          "id": "S4_F3",
+          "name": "Mariaborrestraat",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 0.4,
+          "km_in_race": 228.3,
+          "duration_range_min": [
+            1,
+            1.5
+          ],
+          "typical_IF": 0.88,
+          "peak_IF": 1,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 77,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.019,
+          "gap_to_next_min": [
+            0,
+            1
+          ],
+          "continuous_with_next": true,
+          "tactical_note": "Short cobbles linking Steenbeekdries to Stationsberg. Maintain rhythm.",
+          "always_include": false
+        },
+        {
+          "id": "S4_F4",
+          "name": "Stationsberg",
+          "feature_type": "cobble_sector",
+          "surface": "cobble",
+          "length_km": 0.7,
+          "km_in_race": 230.2,
+          "duration_range_min": [
+            1.5,
+            2
+          ],
+          "typical_IF": 0.88,
+          "peak_IF": 1,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 77,
+          "intensity_modifiers": [
+            "wet_risk"
+          ],
+          "sector_proportion": 0.027,
+          "gap_to_next_min": [
+            1,
+            2
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Last flat cobbles before Taaienberg. Use final seconds to recover and shift into climbing gear.",
+          "always_include": false
+        },
+        {
+          "id": "S4_F5",
+          "name": "Taaienberg",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 0.53,
+          "km_in_race": 232.1,
+          "elevation_gain_m": 35,
+          "gradient_avg_pct": 6.6,
+          "gradient_max_pct": 15.8,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 1.05,
+          "peak_IF": 1.4,
+          "peak_surge_duration_s": [
+            20,
+            45
+          ],
+          "typical_xssr": 110,
+          "intensity_modifiers": [
+            "wet_risk",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.023,
+          "gap_to_next_min": [
+            4,
+            6
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Where Pogacar pulled his select group clear in 2025. 15.8% cobbled ramp. If we are dropped here, the race is over for the podium.",
+          "historical_significance": "The Taaienberg is the traditional trigger point for the lead group formation before the finale loop.",
+          "always_include": false
+        },
+        {
+          "id": "S4_F6",
+          "name": "Oude Kruisberg/Hotond",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 2.7,
+          "km_in_race": 242.4,
+          "elevation_gain_m": 111,
+          "gradient_avg_pct": 4.1,
+          "gradient_max_pct": 9.4,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            6,
+            8
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.108,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Long paved climb — the last before the final Kwaremont. Tempo only. Recover as much as possible. Eat final gel. This is the calm before the storm.",
+          "always_include": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "The Final Kwaremont",
+      "description": "The race-deciding passage of the Oude Kwaremont and Paterberg. 2.2 km of cobbles at 17 km to go, then 360 m at 20.3% at 13 km to go. Every winner since 2012 has attacked here.",
+      "km_start": 252.2,
+      "km_end": 255.6,
+      "duration_min": 61,
+      "race_proportion": 0.17,
+      "baseline_IF": 0.9,
+      "character": "Maximal over-threshold on both passages. Minimal recovery between Kwaremont summit and Paterberg base. All-out anaerobic commitment. Race decided here.",
+      "ds_message": "Green light. Attack at the base of the Kwaremont 11.6% ramp. If we have the legs, go solo. If following, sit on the best wheel and commit fully over the Paterberg summit. 110-120% FTP for 5 minutes, then 140%+ for 70 seconds.",
+      "summary_counts": {
+        "features_count": 2,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 2,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S5_F1",
+          "name": "Oude Kwaremont (3rd/final passage)",
+          "feature_type": "short_climb",
+          "surface": "cobble",
+          "length_km": 2.2,
+          "km_in_race": 252.2,
+          "elevation_gain_m": 88,
+          "gradient_avg_pct": 4,
+          "gradient_max_pct": 11.6,
+          "duration_range_min": [
+            4,
+            5
+          ],
+          "typical_IF": 1.05,
+          "peak_IF": 1.3,
+          "peak_surge_duration_s": [
+            60,
+            180
+          ],
+          "typical_xssr": 110,
+          "intensity_modifiers": [
+            "wet_risk",
+            "repeated_passage",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.074,
+          "gap_to_next_min": [
+            1,
+            2
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "THE moment. Pogacar: 475-500 W for 5 minutes here. Attack on the 11.6% cobbled ramp. The chasers behind will not cooperate. Every second gained here is a second banked for the Paterberg.",
+          "historical_significance": "Every Tour of Flanders winner since 2012 has attacked on the final Kwaremont passage. Pogacar took the Strava KOM in 2025 at 2'49\".",
+          "always_include": true
+        },
+        {
+          "id": "S5_F2",
+          "name": "Paterberg (2nd/final passage)",
+          "feature_type": "wall",
+          "surface": "cobble",
+          "length_km": 0.36,
+          "km_in_race": 255.6,
+          "elevation_gain_m": 46,
+          "gradient_avg_pct": 12.9,
+          "gradient_max_pct": 20.3,
+          "duration_range_min": [
+            1,
+            1.5
+          ],
+          "typical_IF": 1.2,
+          "peak_IF": 1.8,
+          "peak_surge_duration_s": [
+            40,
+            70
+          ],
+          "typical_xssr": 144,
+          "intensity_modifiers": [
+            "wet_risk",
+            "repeated_passage",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.02,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "20.3% cobbled wall. 580-650 W for 60-70 seconds at pro level. If solo, maintain power over the summit and time-trial into the flat. If in a group, attack at the steepest ramp and hold nothing back.",
+          "historical_significance": "Final climb of the race at 13 km to go. Van der Poel hit 649 W for 70 seconds in 2022. The Paterberg was an unpaved farm track until a local farmer lobbied for cobblestones in 1986.",
+          "always_include": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "The Oudenaarde Sprint",
+      "description": "13.3 km flat run-in from the Paterberg summit to the Minderbroedersstraat finish in Oudenaarde. Time-trial if solo; tactical sprint if in a group.",
+      "km_start": 255.6,
+      "km_end": 268.9,
+      "duration_min": 53,
+      "race_proportion": 0.15,
+      "baseline_IF": 0.92,
+      "character": "All-out anaerobic. If solo, sustained threshold time-trial to defend the gap. If in a small group, poker game to the sprint. Highest peak IF of the entire race on the finishing kick.",
+      "ds_message": "Empty the tank. If solo, TT home and commit — do not look back. If in a group, sit on the weakest sprinter's wheel, launch at 250 m. Van der Poel sprinted at 1,406 W peak. No hesitation.",
+      "summary_counts": {
+        "features_count": 1,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 0,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S6_F1",
+          "name": "Minderbroedersstraat Finish",
+          "feature_type": "finishing_straight",
+          "surface": "paved",
+          "length_km": 0.3,
+          "km_in_race": 268.6,
+          "duration_range_min": [
+            0.25,
+            0.5
+          ],
+          "typical_IF": 1,
+          "peak_IF": 2,
+          "peak_surge_duration_s": [
+            10,
+            20
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.006,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "tactical_note": "Wide flat road into Oudenaarde. Sprint from 250 m if in a group. Solo winner crosses with 30-60 seconds advantage. Everything committed.",
+          "always_include": true
+        }
+      ]
+    }
+  ]
+}

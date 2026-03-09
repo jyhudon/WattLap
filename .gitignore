@@ -1,0 +1,36 @@
+# Build artifacts
+node_modules
+dist
+.next
+.turbo
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude project files
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env.local
+.env.*.local
+
+# Dev-only / internal docs
+sessions/
+specs/
+check_dups.py
+IMPLEMENTATION_PLAN.md
+RESEARCH_PROTOCOL.md
+RESEARCH_QUICK_CARD.md
+
+# Public mockup
+apps/web/public/mockup.html

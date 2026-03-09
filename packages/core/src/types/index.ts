@@ -1,0 +1,43 @@
+export type { FitnessSignature } from "./fitness.js";
+export type {
+  SimulatorState,
+  StepResult,
+  StrainResult,
+  WorkAllocation,
+} from "./simulator.js";
+export type {
+  XSSBreakdown,
+  OptimizerState,
+  TimelineEvent,
+  PowerTimeline,
+  TerminationResult,
+  SectorGrade,
+  WorkoutQuality,
+  SectorReport,
+  WorkoutDiagnostics,
+} from "./optimizer.js";
+export type {
+  RaceMetadata,
+  ClimbCharacter,
+  ClimbDefinition,
+  TerrainLibrary,
+  RecoveryStrategy,
+  PatternCharacter,
+  DipTiming,
+  MPAPattern,
+  TerrainRules,
+  BlueprintSector,
+  RaceBlueprint,
+  ObstacleType,
+  ObstacleDefinition,
+  NeutralStartEvent,
+  RaceConfigSector,
+  RaceConfig,
+  ClimbIntensitySettings,
+  RecoverySettings,
+  DifficultyOverlay,
+  XSSTargets,
+  CourseEvent,
+  SectorSkeleton,
+  CourseSkeleton,
+} from "./architect.js";

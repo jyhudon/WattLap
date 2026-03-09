@@ -1,0 +1,91 @@
+{
+  "race_metadata": {
+    "id": "tour-of-flanders",
+    "name": "Tour of Flanders",
+    "race_type": "cobbled-classic",
+    "character": "Cobbled classic with sawtooth MPA pattern from repeated short, steep climbs",
+    "blueprint_version": "1.0.0"
+  },
+
+  "terrain_library": {
+    "climbs": [
+      {
+        "id": "oude-kwaremont",
+        "name": "Oude Kwaremont",
+        "gradient_range_percent": [3.0, 5.0],
+        "duration_range_seconds": [240, 360],
+        "surface": "mixed",
+        "character": "grinder"
+      },
+      {
+        "id": "paterberg",
+        "name": "Paterberg",
+        "gradient_range_percent": [11.0, 15.0],
+        "duration_range_seconds": [45, 75],
+        "surface": "cobbles",
+        "character": "explosive"
+      },
+      {
+        "id": "koppenberg",
+        "name": "Koppenberg",
+        "gradient_range_percent": [10.0, 13.0],
+        "duration_range_seconds": [90, 120],
+        "surface": "cobbles",
+        "character": "grinder"
+      }
+    ]
+  },
+
+  "sectors": [
+    {
+      "id": 1,
+      "name": "Neutral / Arm-Wrestle",
+      "duration_fraction": 0.35,
+      "mpa_pattern": {
+        "dip_count": 2,
+        "pattern_character": "stochastic",
+        "recovery_between_dips": "full"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Transition",
+      "duration_fraction": 0.22,
+      "mpa_pattern": {
+        "dip_count": 3,
+        "pattern_character": "progressive",
+        "recovery_between_dips": "partial"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Race Ignites",
+      "duration_fraction": 0.19,
+      "mpa_pattern": {
+        "dip_count": 5,
+        "pattern_character": "sawtooth",
+        "recovery_between_dips": "minimal"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Pre-Finale",
+      "duration_fraction": 0.12,
+      "mpa_pattern": {
+        "dip_count": 2,
+        "pattern_character": "sustained-drain",
+        "recovery_between_dips": "partial"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Finale",
+      "duration_fraction": 0.12,
+      "mpa_pattern": {
+        "dip_count": 2,
+        "pattern_character": "sawtooth",
+        "recovery_between_dips": "none"
+      }
+    }
+  ]
+}

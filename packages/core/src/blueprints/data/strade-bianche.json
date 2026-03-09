@@ -1,0 +1,867 @@
+{
+    "schema_version": "1.1",
+    "race_name": "Strade Bianche",
+    "edition": 2026,
+    "category": "WT",
+    "total_distance_km": 201,
+    "total_elevation_gain_m": 3550,
+    "start_city": "Siena",
+    "finish_city": "Siena",
+    "race_type": "one_day_classic",
+    "winner_time_min": 285,
+    "primary_feature_type": "gravel_sector",
+    "surface_character": "Rolling sterrato through the white clay hills of Tuscany",
+    "notes": "This race selects on repeated supra-threshold power on loose and unpredictable surfaces — the queen sector Monte Sante Marie with 78 km to go is the singular decisive point; whoever survives it leads onto the Siena circuit with an unrecoverable advantage.",
+    "difficulty_levels": {
+        "description": "Three rider-archetype XERT focus duration profiles. Focus seconds represent the XERT 3-parameter MPA depletion duration at each sector's demanded power. Decrease S1→S6 within each profile. For calibration: adjust ONLY this block — never touch sector/feature IF data.",
+        "profiles": {
+            "endurance": {
+                "label": "Endurance",
+                "rider_archetype": "Amateur endurance rider. Aerobic base focus throughout. HIE conserved. Long, steady, sub-threshold emphasis. Never depletes MPA.",
+                "sectors": [
+                    {
+                        "sector_id": 1,
+                        "focus_seconds": 3600,
+                        "focus_label": "Endurance"
+                    },
+                    {
+                        "sector_id": 2,
+                        "focus_seconds": 2400,
+                        "focus_label": "Tempo"
+                    },
+                    {
+                        "sector_id": 3,
+                        "focus_seconds": 1800,
+                        "focus_label": "Tempo"
+                    },
+                    {
+                        "sector_id": 4,
+                        "focus_seconds": 1200,
+                        "focus_label": "Sweet Spot"
+                    },
+                    {
+                        "sector_id": 5,
+                        "focus_seconds": 900,
+                        "focus_label": "Sweet Spot"
+                    },
+                    {
+                        "sector_id": 6,
+                        "focus_seconds": 600,
+                        "focus_label": "Climber"
+                    }
+                ]
+            },
+            "race_prep": {
+                "label": "Race Prep",
+                "rider_archetype": "Competitive age-group racer. Threshold and VO2max exposure on key sectors. Controlled HIE expenditure. Anaerobic exposure on Monte Sante Marie and the final circuit.",
+                "sectors": [
+                    {
+                        "sector_id": 1,
+                        "focus_seconds": 2400,
+                        "focus_label": "Tempo"
+                    },
+                    {
+                        "sector_id": 2,
+                        "focus_seconds": 1800,
+                        "focus_label": "Tempo"
+                    },
+                    {
+                        "sector_id": 3,
+                        "focus_seconds": 900,
+                        "focus_label": "Sweet Spot"
+                    },
+                    {
+                        "sector_id": 4,
+                        "focus_seconds": 480,
+                        "focus_label": "Climber"
+                    },
+                    {
+                        "sector_id": 5,
+                        "focus_seconds": 300,
+                        "focus_label": "Puncheur-Climber"
+                    },
+                    {
+                        "sector_id": 6,
+                        "focus_seconds": 180,
+                        "focus_label": "Puncheur"
+                    }
+                ]
+            },
+            "full_gas": {
+                "label": "Full Gas",
+                "rider_archetype": "WorldTour or elite simulation. Maximum HIE depletion. Race-accurate power demands at each feature. Mirrors actual pro race execution including Pogačar-level attack on Monte Sante Marie.",
+                "sectors": [
+                    {
+                        "sector_id": 1,
+                        "focus_seconds": 1200,
+                        "focus_label": "Sweet Spot"
+                    },
+                    {
+                        "sector_id": 2,
+                        "focus_seconds": 900,
+                        "focus_label": "Sweet Spot"
+                    },
+                    {
+                        "sector_id": 3,
+                        "focus_seconds": 480,
+                        "focus_label": "Climber"
+                    },
+                    {
+                        "sector_id": 4,
+                        "focus_seconds": 240,
+                        "focus_label": "Puncheur-Climber"
+                    },
+                    {
+                        "sector_id": 5,
+                        "focus_seconds": 150,
+                        "focus_label": "Puncheur"
+                    },
+                    {
+                        "sector_id": 6,
+                        "focus_seconds": 60,
+                        "focus_label": "Attacker"
+                    }
+                ]
+            }
+        }
+    },
+    "sectors": [
+        {
+            "id": 1,
+            "name": "The Siena Rollout",
+            "description": "Neutralised rollout from the Fortezza Medicea followed by three opening gravel sectors near Siena. Positioning race — Bagnaia's 15% ramps deliver the first real selector within 20 km of the start.",
+            "km_start": 0,
+            "km_end": 28,
+            "duration_min": 37,
+            "race_proportion": 0.130,
+            "baseline_IF": 0.78,
+            "character": "Opening gravel tests near Siena at peloton pace — short, punchy, and dangerous for positioning. Bagnaia is the first genuine selector and Radi strips any remaining comfort before the long asphalt transit.",
+            "ds_message": "Establish team position before the sectors. Top 20 entering Bagnaia — no further back. No attacks, no matches burned. Eat before the sectors start. We arrive at Torrenieri with full tanks.",
+            "summary_counts": {
+                "features_count": 4,
+                "gravel_sections_count": 3,
+                "cobble_sections_count": 0,
+                "climb_count": 1,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S1_F1",
+                    "name": "Neutral Start",
+                    "feature_type": "neutral_start",
+                    "surface": "paved",
+                    "length_km": 0,
+                    "km_in_race": 0,
+                    "duration_range_min": [
+                        10,
+                        10
+                    ],
+                    "typical_IF": 0.70,
+                    "peak_IF": 0.80,
+                    "peak_surge_duration_s": [
+                        30,
+                        60
+                    ],
+                    "typical_xssr": 49,
+                    "intensity_modifiers": [],
+                    "intensity_model": {
+                        "type": "IF_ramp",
+                        "start_IF": 0.60,
+                        "end_IF": 0.80
+                    },
+                    "sector_proportion": 0.270,
+                    "gap_to_next_min": [
+                        2,
+                        5
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": true,
+                    "tactical_note": "Controlled rollout. No efforts. Establish team position. Eat and check equipment."
+                },
+                {
+                    "id": "S1_F2",
+                    "name": "Vidritta",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 2.4,
+                    "km_in_race": 7.0,
+                    "duration_range_min": [
+                        3,
+                        5
+                    ],
+                    "typical_IF": 0.83,
+                    "peak_IF": 1.05,
+                    "peak_surge_duration_s": [
+                        10,
+                        30
+                    ],
+                    "typical_xssr": 69,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.108,
+                    "gap_to_next_min": [
+                        3,
+                        6
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "historical_significance": "The opening gravel sector of the race — the first taste of sterrato that sets the nervous peloton tone.",
+                    "tactical_note": "First dust of the day. Stay top 20 in the bunch, light effort, use it to settle the rhythm and check the bikes."
+                },
+                {
+                    "id": "S1_F3",
+                    "name": "Bagnaia",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 3.5,
+                    "km_in_race": 15.0,
+                    "duration_range_min": [
+                        7,
+                        10
+                    ],
+                    "typical_IF": 0.96,
+                    "peak_IF": 1.35,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 92,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.230,
+                    "gap_to_next_min": [
+                        2,
+                        5
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "elevation_gain_m": 140,
+                    "gradient_avg_pct": 7.0,
+                    "gradient_max_pct": 15.0,
+                    "star_rating": 3,
+                    "historical_significance": "The first genuine selector of the race — ramps to 15% sort the peloton less than 20 km from the start; van der Poel averaged 447W here in 2021.",
+                    "tactical_note": "This is the first real selector — ramps to 15% will split the peloton. Leaders shelter behind helpers; no attacks from us but respond immediately to any that stick. Front 20 entering this sector."
+                },
+                {
+                    "id": "S1_F4",
+                    "name": "Radi",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 4.4,
+                    "km_in_race": 22.0,
+                    "duration_range_min": [
+                        7,
+                        10
+                    ],
+                    "typical_IF": 0.88,
+                    "peak_IF": 1.15,
+                    "peak_surge_duration_s": [
+                        10,
+                        30
+                    ],
+                    "typical_xssr": 77,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.230,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 2,
+                    "historical_significance": "Rolling Cretes Senesi terrain — undulating and nervous, the last gravel test before the long paved transition south.",
+                    "tactical_note": "Undulating and nervous. Stay out of the wind, out of trouble. Last sector before the long asphalt — positioning matters more than power here."
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "The Crete Senesi Passage",
+            "description": "The longest paved transit of the race — 79 km via Buonconvento and the Via Cassia — offers the only real recovery window between the opening sectors and the mid-race gravel marathon. The micro-sector Cantiere Torrente Stile and the Cat3 Montalcino ascent are the only obstacles; breakaways form and are absorbed here.",
+            "km_start": 28,
+            "km_end": 80,
+            "duration_min": 69,
+            "race_proportion": 0.242,
+            "baseline_IF": 0.75,
+            "character": "Mandatory recovery sector on fast asphalt — mostly 42–46 km/h rolling pace. The feed zone window. Montalcino is a tempo reference point, not a selection. Any energy spent here is wasted.",
+            "ds_message": "Feed zone discipline — every rider takes bottles and food on the Via Cassia. Arrive at Lucignano fully fuelled. Montalcino is steady tempo, helpers at the front. No individual racing until Monte Sante Marie. Save everything.",
+            "summary_counts": {
+                "features_count": 2,
+                "gravel_sections_count": 1,
+                "cobble_sections_count": 0,
+                "climb_count": 1,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S2_F1",
+                    "name": "Cantiere Torrente Stile",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 0.4,
+                    "km_in_race": 32.0,
+                    "duration_range_min": [
+                        0.5,
+                        1.5
+                    ],
+                    "typical_IF": 0.86,
+                    "peak_IF": 1.05,
+                    "peak_surge_duration_s": [
+                        10,
+                        20
+                    ],
+                    "typical_xssr": 74,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.011,
+                    "gap_to_next_min": [
+                        30,
+                        50
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 1,
+                    "historical_significance": "Short gravel crossing added in 2026 to replace the removed La Piana and Serravalle opening sectors.",
+                    "tactical_note": "400 metres of gravel — ride through it clean. No drama, no efforts. The gap before Montalcino is the feed window."
+                },
+                {
+                    "id": "S2_F2",
+                    "name": "Montalcino",
+                    "feature_type": "climb",
+                    "surface": "paved",
+                    "length_km": 4.0,
+                    "km_in_race": 68.0,
+                    "duration_range_min": [
+                        6,
+                        8
+                    ],
+                    "typical_IF": 0.90,
+                    "peak_IF": 1.10,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 81,
+                    "intensity_modifiers": [],
+                    "sector_proportion": 0.101,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "elevation_gain_m": 200,
+                    "gradient_avg_pct": 5.0,
+                    "gradient_max_pct": 9.0,
+                    "climb_category": "Cat3",
+                    "historical_significance": "The only significant paved ascent in the race — a rhythmic tempo reference on the southern loop before the race enters its decisive gravel phase.",
+                    "tactical_note": "The tempo barometer. If anyone attacks on Montalcino, let them go — no move from this climb has ever decided the race. Our helpers set steady pace, leaders never see the wind."
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "The Torrenieri Grinder",
+            "description": "Two four-star gravel behemoths in near-continuous sequence — 11.9 km Lucignano d'Asso followed by 8 km Pieve a Salti with just 1 km of asphalt between them. The domestique graveyard. Combined nearly 20 km of sustained above-threshold gravel at fatigue.",
+            "km_start": 80,
+            "km_end": 107,
+            "duration_min": 48,
+            "race_proportion": 0.168,
+            "baseline_IF": 0.82,
+            "character": "Extended supra-threshold gravel marathon that drains every domestique. Leaders must absorb the effort while conserving anaerobic reserves for Monte Sante Marie. The first significant selection forms at the back end of Pieve a Salti.",
+            "ds_message": "Do not sprint into Lucignano. Ride your own rhythm from the first metre — anyone who overdoes the opening km blows up at km 8 of a 12 km sector. Leaders ride last-wheel of the lead train. We arrive at Monte Sante Marie with leaders intact.",
+            "summary_counts": {
+                "features_count": 2,
+                "gravel_sections_count": 2,
+                "cobble_sections_count": 0,
+                "climb_count": 0,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S3_F1",
+                    "name": "Lucignano d'Asso",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 11.9,
+                    "km_in_race": 80.0,
+                    "duration_range_min": [
+                        18,
+                        25
+                    ],
+                    "typical_IF": 0.90,
+                    "peak_IF": 1.20,
+                    "peak_surge_duration_s": [
+                        15,
+                        45
+                    ],
+                    "typical_xssr": 81,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.448,
+                    "gap_to_next_min": [
+                        1,
+                        2
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 4,
+                    "historical_significance": "The longest gravel sector of the race — 11.9 km of undulating, technical sterrato that consistently destroys team support structures.",
+                    "tactical_note": "Eleven-point-nine kilometres of unrelenting gravel. Ride your own rhythm from the first metre — don't sprint in and blow up at km 6. This sector eats helpers alive. Leaders conserve."
+                },
+                {
+                    "id": "S3_F2",
+                    "name": "Pieve a Salti",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 8.0,
+                    "km_in_race": 93.0,
+                    "duration_range_min": [
+                        13,
+                        18
+                    ],
+                    "typical_IF": 0.91,
+                    "peak_IF": 1.22,
+                    "peak_surge_duration_s": [
+                        15,
+                        45
+                    ],
+                    "typical_xssr": 83,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.323,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 4,
+                    "historical_significance": "Eight km of technical gravel separated from Lucignano by just 1 km of asphalt — the double punch that stripped the peloton in every recent edition.",
+                    "tactical_note": "Eight km with only 1 km asphalt recovery from Lucignano. Those who overdid Lucignano are gone by km 4 here. Leaders control the tempo. No attacks — we wait for Monte Sante Marie."
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "The Monte Sante Marie Crucible",
+            "description": "The race's decisive sector block. San Martino in Grania heats the battle to maximum before Monte Sante Marie — 11.5 km of predominantly uphill five-star sterrato — delivers the race-deciding selection. Every edition since 2022 has been decided here. Pogačar attacked solo at the 10% ramp kilometre in 2026 with 78 km to go.",
+            "km_start": 107,
+            "km_end": 135,
+            "duration_min": 48,
+            "race_proportion": 0.168,
+            "baseline_IF": 0.86,
+            "character": "Race-decisive. San Martino raises the intensity to boiling point, Monte Sante Marie is where the race irrevocably breaks. A gap opened here does not close — respond immediately or the day is lost.",
+            "ds_message": "Top 10 wheels at the base of San Martino — no exceptions. Monte Sante Marie: the first rider who attacks at the 10% kilometre must be responded to in under 5 seconds. A gap here becomes 90 seconds in 3 km. This is the only moment that matters.",
+            "summary_counts": {
+                "features_count": 2,
+                "gravel_sections_count": 1,
+                "cobble_sections_count": 0,
+                "climb_count": 1,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S4_F1",
+                    "name": "San Martino in Grania",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 9.4,
+                    "km_in_race": 107.0,
+                    "duration_range_min": [
+                        14,
+                        20
+                    ],
+                    "typical_IF": 0.93,
+                    "peak_IF": 1.30,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 86,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.354,
+                    "gap_to_next_min": [
+                        2,
+                        4
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 4,
+                    "historical_significance": "The race ignition point — San Martino heats the pace to a level that ensures only the strongest riders arrive at Monte Sante Marie with anything left.",
+                    "tactical_note": "The race temperature is rising. Top 10 wheels entering San Martino — no exceptions. Mark the moves, don't make them yet. Stay ready. Monte Sante Marie is two minutes away."
+                },
+                {
+                    "id": "S4_F2",
+                    "name": "Monte Sante Marie",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 11.5,
+                    "km_in_race": 117.0,
+                    "duration_range_min": [
+                        18,
+                        26
+                    ],
+                    "typical_IF": 1.00,
+                    "peak_IF": 1.55,
+                    "peak_surge_duration_s": [
+                        30,
+                        120
+                    ],
+                    "typical_xssr": 100,
+                    "intensity_modifiers": [
+                        "wet_risk",
+                        "race_decisive"
+                    ],
+                    "sector_proportion": 0.458,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": true,
+                    "elevation_gain_m": 600,
+                    "gradient_avg_pct": 5.5,
+                    "gradient_max_pct": 15.0,
+                    "star_rating": 5,
+                    "historical_significance": "The Cancellara sector — named for his three wins in 2008, 2012, 2016. Pogačar's decisive attack point in 2022, 2024, and 2026; the key ramp at 10% has decided every recent edition. Pogačar rode the sector at a race-record pace in 2026, 30 seconds faster than Seixas across the full 11.5 km.",
+                    "tactical_note": "This is the race. Respond to the first attack — any gap over 5 seconds is terminal. If we are the attacker, drive maximum pace on the climb and open a gap we hold to Siena. No pacing. No looking back."
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "name": "The Pinzuto-Tolfe First Pass",
+            "description": "After a long transition from Monte Sante Marie, the race enters the Siena finale circuit — ridden twice. Monteaperti's short sharp jolt opens the circuit, followed by Colle Pinzuto and Le Tolfe (gradients to 18%) on the first of two passes. The new Strada del Castagno sector (2026 addition) and Montechiaro complete the first lap.",
+            "km_start": 135,
+            "km_end": 182,
+            "duration_min": 60,
+            "race_proportion": 0.211,
+            "baseline_IF": 0.84,
+            "character": "First lap of the finale circuit — punchy, explosive climbs at maximum race fatigue. Tactics shift from survival to attack preparation. Read who is cracking and who is bluffing. The second pass is where everything is decided.",
+            "ds_message": "First lap — controlled aggression. Colle Pinzuto at 110% FTP but no attacks yet. Le Tolfe is a wall — hold position, mark immediately. Montechiaro is the calm before the storm. Watch who is cracking and who is bluffing.",
+            "summary_counts": {
+                "features_count": 5,
+                "gravel_sections_count": 3,
+                "cobble_sections_count": 0,
+                "climb_count": 2,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S5_F1",
+                    "name": "Monteaperti",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 0.6,
+                    "km_in_race": 167.4,
+                    "duration_range_min": [
+                        1,
+                        1.5
+                    ],
+                    "typical_IF": 1.00,
+                    "peak_IF": 1.25,
+                    "peak_surge_duration_s": [
+                        15,
+                        30
+                    ],
+                    "typical_xssr": 100,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.021,
+                    "gap_to_next_min": [
+                        2,
+                        5
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 2,
+                    "historical_significance": "Short but steep 600-metre gravel ramp that marks the entry point to the final Siena circuit.",
+                    "tactical_note": "600 metres before the circuit begins. Sprint clean through it, don't lose position. The circuit starts immediately after."
+                },
+                {
+                    "id": "S5_F2",
+                    "name": "Colle Pinzuto (1st passage)",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 2.4,
+                    "km_in_race": 169.8,
+                    "duration_range_min": [
+                        4,
+                        6
+                    ],
+                    "typical_IF": 1.04,
+                    "peak_IF": 1.45,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 108,
+                    "intensity_modifiers": [
+                        "wet_risk",
+                        "first_passage"
+                    ],
+                    "sector_proportion": 0.083,
+                    "gap_to_next_min": [
+                        1,
+                        3
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "elevation_gain_m": 120,
+                    "gradient_avg_pct": 10.0,
+                    "gradient_max_pct": 18.0,
+                    "star_rating": 4,
+                    "historical_significance": "Named the Pogačar sector after his wins in 2022, 2024, and 2025; Tiesj Benoot won the race from this sector in 2018.",
+                    "tactical_note": "First pass — controlled power at 110% FTP. Stay in the wheels on the lower slopes, then push through the ramps. Do not attack yet — that is Lap 2's job."
+                },
+                {
+                    "id": "S5_F3",
+                    "name": "Le Tolfe (1st passage)",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 1.1,
+                    "km_in_race": 173.7,
+                    "duration_range_min": [
+                        2,
+                        3
+                    ],
+                    "typical_IF": 1.05,
+                    "peak_IF": 1.50,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 110,
+                    "intensity_modifiers": [
+                        "wet_risk",
+                        "first_passage"
+                    ],
+                    "sector_proportion": 0.042,
+                    "gap_to_next_min": [
+                        2,
+                        4
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "elevation_gain_m": 70,
+                    "gradient_avg_pct": 12.0,
+                    "gradient_max_pct": 18.0,
+                    "star_rating": 4,
+                    "historical_significance": "The Wall of Magic — Siena's most iconic roadside gravel climb, 1.1 km at 12% average with roaring fans lining the barriers.",
+                    "tactical_note": "First pass — Le Tolfe is a wall, not a climb. Mark immediately. If in a group, hold position through the top. If solo, control effort — second pass is 10 km away."
+                },
+                {
+                    "id": "S5_F4",
+                    "name": "Strada del Castagno",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 0.7,
+                    "km_in_race": 176.3,
+                    "duration_range_min": [
+                        1,
+                        1.5
+                    ],
+                    "typical_IF": 0.90,
+                    "peak_IF": 1.10,
+                    "peak_surge_duration_s": [
+                        10,
+                        20
+                    ],
+                    "typical_xssr": 81,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.017,
+                    "gap_to_next_min": [
+                        1,
+                        3
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 2,
+                    "historical_significance": "New sector added for the 2026 edition — a key transit point between Le Tolfe and Montechiaro on the redesigned closing circuit.",
+                    "tactical_note": "Transit sector — new in 2026. Read the road, it is unfamiliar to everyone. Brief recovery before Montechiaro."
+                },
+                {
+                    "id": "S5_F5",
+                    "name": "Montechiaro",
+                    "feature_type": "gravel_sector",
+                    "surface": "gravel",
+                    "length_km": 3.3,
+                    "km_in_race": 178.7,
+                    "duration_range_min": [
+                        5,
+                        7
+                    ],
+                    "typical_IF": 0.88,
+                    "peak_IF": 1.10,
+                    "peak_surge_duration_s": [
+                        15,
+                        30
+                    ],
+                    "typical_xssr": 77,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.100,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": false,
+                    "star_rating": 2,
+                    "historical_significance": "The appetiser for the grand finale — Montechiaro rolls into the final approach before Colle Pinzuto 2nd passage with just 20 km to go.",
+                    "tactical_note": "Keep the pace honest — don't gift a gap here with 20 km remaining. Arrive at Colle Pinzuto 2 with full anaerobic reserves."
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "name": "The Siena Gauntlet",
+            "description": "The second and final pass of Colle Pinzuto and Le Tolfe at maximum race fatigue, followed by Via Santa Caterina — 500 metres of medieval cobbled alley at 12.5% average into the Piazza del Campo. The highest-intensity sector of the race. Whoever reaches Via Santa Caterina with the best legs wins.",
+            "km_start": 182,
+            "km_end": 201,
+            "duration_min": 23,
+            "race_proportion": 0.081,
+            "baseline_IF": 0.88,
+            "character": "Maximum anaerobic demands on fully depleted legs — the repeated passages of Colle Pinzuto and Le Tolfe demand higher output than the first pass with nothing left in reserve. Via Santa Caterina is a pure sprint finish on cobbles. The race winner is decided in these 19 km.",
+            "ds_message": "Empty the tank. Attack the base of Colle Pinzuto 2 — do not wait for the top. Le Tolfe 2 is a full commitment, not a response. Via Santa Caterina is a sprint — 500 metres of maximum anaerobic effort. No one looks back. The Piazza del Campo is the only horizon.",
+            "summary_counts": {
+                "features_count": 3,
+                "gravel_sections_count": 0,
+                "cobble_sections_count": 1,
+                "climb_count": 2,
+                "technical_corner_count": 0,
+                "crosswind_count": 0
+            },
+            "features": [
+                {
+                    "id": "S6_F1",
+                    "name": "Colle Pinzuto (2nd passage)",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 2.4,
+                    "km_in_race": 184.0,
+                    "duration_range_min": [
+                        4,
+                        6
+                    ],
+                    "typical_IF": 1.10,
+                    "peak_IF": 1.55,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 121,
+                    "intensity_modifiers": [
+                        "wet_risk",
+                        "repeated_passage",
+                        "race_decisive"
+                    ],
+                    "sector_proportion": 0.217,
+                    "gap_to_next_min": [
+                        1,
+                        3
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": true,
+                    "elevation_gain_m": 120,
+                    "gradient_avg_pct": 10.0,
+                    "gradient_max_pct": 18.0,
+                    "star_rating": 4,
+                    "historical_significance": "The second Pinzuto passage — Pogačar completed the full Colle Pinzuto/Le Tolfe loop in under 20 minutes in 2026, five seconds faster than van der Poel's 2021 winning ride.",
+                    "tactical_note": "This is the attack. Go at the base, not the top. Anyone who does not respond in the first 200 metres is gone. Commit fully — no pacing, no looking back."
+                },
+                {
+                    "id": "S6_F2",
+                    "name": "Le Tolfe (2nd passage)",
+                    "feature_type": "gravel_climb",
+                    "surface": "gravel",
+                    "length_km": 1.1,
+                    "km_in_race": 187.0,
+                    "duration_range_min": [
+                        2,
+                        3
+                    ],
+                    "typical_IF": 1.12,
+                    "peak_IF": 1.62,
+                    "peak_surge_duration_s": [
+                        20,
+                        60
+                    ],
+                    "typical_xssr": 125,
+                    "intensity_modifiers": [
+                        "wet_risk",
+                        "repeated_passage",
+                        "race_decisive"
+                    ],
+                    "sector_proportion": 0.109,
+                    "gap_to_next_min": [
+                        5,
+                        12
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": true,
+                    "elevation_gain_m": 70,
+                    "gradient_avg_pct": 12.0,
+                    "gradient_max_pct": 18.0,
+                    "star_rating": 4,
+                    "historical_significance": "The final gravel sector of the race — Le Tolfe second passage has decided or confirmed victory in every edition where the race arrived here in a group.",
+                    "tactical_note": "Follow up the attack from Pinzuto or extend the advantage. Max power throughout — this is less than 3 minutes of effort and the last gravel you will ever touch today."
+                },
+                {
+                    "id": "S6_F3",
+                    "name": "Via Santa Caterina",
+                    "feature_type": "paved_cobbles",
+                    "surface": "medieval_cobble",
+                    "length_km": 0.5,
+                    "km_in_race": 200.5,
+                    "duration_range_min": [
+                        1.5,
+                        2.5
+                    ],
+                    "typical_IF": 1.20,
+                    "peak_IF": 1.85,
+                    "peak_surge_duration_s": [
+                        30,
+                        90
+                    ],
+                    "typical_xssr": 144,
+                    "intensity_modifiers": [
+                        "wet_risk"
+                    ],
+                    "sector_proportion": 0.087,
+                    "gap_to_next_min": [
+                        0,
+                        0
+                    ],
+                    "continuous_with_next": false,
+                    "always_include": true,
+                    "elevation_gain_m": 50,
+                    "gradient_avg_pct": 12.5,
+                    "gradient_max_pct": 16.0,
+                    "surface_note": "Medieval cobbled alley — the final 500 metres from the Siena city walls to the Piazza del Campo; van der Poel peaked at 1,362W on this climb in 2021.",
+                    "historical_significance": "The finish of finishes — 500 metres of ancient stone cobbles rising into the shell-shaped Piazza del Campo, the iconic conclusion of the race since its 2007 founding.",
+                    "tactical_note": "500 metres at 12.5% on ancient cobbles. Pure anaerobic effort from first metre to last. Lead into the base at full speed, sit up for nothing. The Piazza del Campo is the only horizon."
+                }
+            ]
+        }
+    ]
+}
