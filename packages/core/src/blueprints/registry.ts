@@ -19,6 +19,7 @@ import { convertRawToRaceConfig } from "./convert-blueprint.js";
 // To update a built-in race, replace the JSON file in data/ and rebuild.
 import tourOfFlandersData from "./data/tour-of-flanders.json" with { type: "json" };
 import stradeBiancheData from "./data/strade-bianche.json" with { type: "json" };
+import parisRoubaixData from "./data/paris-roubaix.json" with { type: "json" };
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -193,3 +194,4 @@ function seedBuiltInRace(json: unknown, fallbackRaceType: string): void {
 
 seedBuiltInRace(tourOfFlandersData, "Cobbled Classic");
 seedBuiltInRace(stradeBiancheData, "Gravel Classic");
+seedBuiltInRace(parisRoubaixData, "Cobbled Classic");
