@@ -134,7 +134,7 @@ export function InputPanel({
                 className={`rounded px-2 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
                   tier === option.value
                     ? "bg-[#C5BCA1] text-[#352D27] shadow-sm"
-                    : "text-[#8B7355] hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {option.label}
@@ -171,7 +171,7 @@ export function InputPanel({
         {/* Derived signature preview (Tier 2 & 3 only) */}
         {derivedSignature && tier !== "direct" && (
           <div className="mt-3 rounded border border-border/50 bg-background/50 px-3 py-2">
-            <p className="font-body text-[10px] uppercase tracking-[0.15em] text-[#8B7355] mb-1.5">
+            <p className="font-body text-[10px] uppercase tracking-[0.15em] text-muted-foreground mb-1.5">
               Derived Signature
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -179,22 +179,22 @@ export function InputPanel({
                 <span className="font-mono text-sm font-medium text-foreground tabular-nums">
                   {derivedSignature.PP}
                 </span>
-                <span className="font-body text-[10px] text-[#8B7355] ml-0.5">W</span>
-                <p className="font-body text-[10px] uppercase tracking-wider text-[#8B7355]">PP</p>
+                <span className="font-body text-[10px] text-muted-foreground ml-0.5">W</span>
+                <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground">PP</p>
               </div>
               <div className="text-center">
                 <span className="font-mono text-sm font-medium text-foreground tabular-nums">
                   {derivedSignature.HIE}
                 </span>
-                <span className="font-body text-[10px] text-[#8B7355] ml-0.5">kJ</span>
-                <p className="font-body text-[10px] uppercase tracking-wider text-[#8B7355]">HIE</p>
+                <span className="font-body text-[10px] text-muted-foreground ml-0.5">kJ</span>
+                <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground">HIE</p>
               </div>
               <div className="text-center">
                 <span className="font-mono text-sm font-medium text-foreground tabular-nums">
                   {derivedSignature.CP}
                 </span>
-                <span className="font-body text-[10px] text-[#8B7355] ml-0.5">W</span>
-                <p className="font-body text-[10px] uppercase tracking-wider text-[#8B7355]">CP</p>
+                <span className="font-body text-[10px] text-muted-foreground ml-0.5">W</span>
+                <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground">CP</p>
               </div>
             </div>
           </div>
@@ -227,7 +227,7 @@ export function InputPanel({
                   >
                     <div className="flex items-center gap-2">
                       <span>{race.name}</span>
-                      <span className="text-[10px] text-[#8B7355]">
+                      <span className="text-[10px] opacity-80">
                         {race.raceType}
                       </span>
                     </div>
@@ -238,7 +238,7 @@ export function InputPanel({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-2.5 rounded border border-border bg-background text-[#8B7355] hover:text-foreground hover:border-[#C5BCA1] transition-colors"
+              className="h-9 px-2.5 rounded border border-border bg-background text-muted-foreground hover:text-foreground hover:border-[#C5BCA1] transition-colors"
               title="Load Blueprint JSON"
             >
               <Upload className="h-4 w-4" />
@@ -252,7 +252,7 @@ export function InputPanel({
             />
           </div>
           {uploadError && (
-            <p className="font-body text-[10px] text-destructive mt-1.5">
+            <p className="font-body text-[10px] text-destructive-text mt-1.5">
               {uploadError}
             </p>
           )}
@@ -270,8 +270,8 @@ export function InputPanel({
                 onClick={() => onDifficultyChange(level.value)}
                 className={`rounded px-1.5 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wide transition-all duration-150 ${
                   difficulty === level.value
-                    ? "text-white shadow-sm"
-                    : "text-[#8B7355] hover:text-foreground"
+                    ? `${level.value === "L2" ? "text-[#352D27]" : "text-white"} shadow-sm`
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
                 style={
                   difficulty === level.value
@@ -304,10 +304,10 @@ export function InputPanel({
             className="w-full"
           />
           <div className="flex justify-between mt-1">
-            <span className="font-mono text-[10px] text-[#8B7355] tabular-nums">
+            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
               {durationRange[0]}min
             </span>
-            <span className="font-mono text-[10px] text-[#8B7355] tabular-nums">
+            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
               {durationRange[1]}min
             </span>
           </div>
@@ -367,7 +367,7 @@ function DirectInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.PP && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.PP}
           </p>
         )}
@@ -387,7 +387,7 @@ function DirectInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.HIE && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.HIE}
           </p>
         )}
@@ -407,7 +407,7 @@ function DirectInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.CP && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.CP}
           </p>
         )}
@@ -445,7 +445,7 @@ function FTPTierInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.ftp && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.ftp}
           </p>
         )}
@@ -468,7 +468,7 @@ function FTPTierInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.sprintPower && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.sprintPower}
           </p>
         )}
@@ -526,7 +526,7 @@ function EstimateTierInputs({
           className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
         />
         {validationErrors.bodyWeight && (
-          <p className="font-body text-[10px] text-destructive mt-1">
+          <p className="font-body text-[10px] text-destructive-text mt-1">
             {validationErrors.bodyWeight}
           </p>
         )}

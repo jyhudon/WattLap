@@ -1,33 +1,12 @@
 "use client";
 
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import type { XSSBreakdown } from "@wattlap/core";
 import { XSS_COLORS } from "@/lib/constants";
 import { formatDecimal } from "@/lib/format";
 
 interface XSSDonutProps {
   xss: XSSBreakdown;
-}
-
-function CustomTooltip({ active, payload }: any) {
-  if (!active || !payload?.length) return null;
-  const data = payload[0];
-  return (
-    <div className="rounded border border-[#8B7355] bg-[#524D48] px-3 py-2 shadow-xl">
-      <div className="flex items-center gap-2">
-        <div
-          className="h-2.5 w-2.5 rounded-full"
-          style={{ backgroundColor: data.payload.fill }}
-        />
-        <span className="font-body text-xs text-[#C5BCA1]">
-          {data.name}
-        </span>
-        <span className="font-mono text-sm font-medium text-foreground">
-          {formatDecimal(data.value)}
-        </span>
-      </div>
-    </div>
-  );
 }
 
 export function XSSDonut({ xss }: XSSDonutProps) {
@@ -65,7 +44,6 @@ export function XSSDonut({ xss }: XSSDonutProps) {
                 <Cell key={`cell-${index}`} fill={entry.color} strokeWidth={0} />
               ))}
             </Pie>
-            <Tooltip content={<CustomTooltip />} />
           </PieChart>
         </ResponsiveContainer>
 
@@ -74,7 +52,7 @@ export function XSSDonut({ xss }: XSSDonutProps) {
           <span className="font-mono text-2xl font-medium text-foreground tabular-nums">
             {formatDecimal(total)}
           </span>
-          <span className="font-body text-[10px] uppercase tracking-[0.15em] text-[#8B7355]">
+          <span className="font-body text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
             Total XSS
           </span>
         </div>
@@ -99,7 +77,7 @@ export function XSSDonut({ xss }: XSSDonutProps) {
                 <span className="font-mono text-xs tabular-nums text-foreground">
                   {formatDecimal(entry.value)}
                 </span>
-                <span className="font-mono text-[10px] tabular-nums text-[#8B7355] w-8 text-right">
+                <span className="font-mono text-[10px] tabular-nums text-muted-foreground w-8 text-right">
                   {formatDecimal(pct, 0)}%
                 </span>
               </div>

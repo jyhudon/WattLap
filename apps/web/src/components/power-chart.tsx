@@ -35,18 +35,17 @@ function CustomTooltip({ active, payload, label }: any) {
     >
       {/* Event name header (if within an event) */}
       {data.eventType && data.eventType !== "recovery" && (
-        <p className="font-heading text-xs font-bold uppercase tracking-wider mb-1.5"
-           style={{ color: data.zoneColor }}>
+        <p className="font-heading text-xs font-bold uppercase tracking-wider text-foreground mb-1.5">
           {data.eventType}
         </p>
       )}
-      <p className="font-mono text-xs text-[#8B7355] mb-1.5">
+      <p className="font-mono text-xs text-muted-foreground mb-1.5">
         {formatChartTime(data.time_s)}
       </p>
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-4">
           <span className="font-body text-xs uppercase tracking-wider text-[#C5BCA1]">Power</span>
-          <span className="font-mono text-sm font-medium" style={{ color: data.zoneColor }}>
+          <span className="font-mono text-sm font-medium text-foreground">
             {data.power}W
           </span>
         </div>
@@ -58,7 +57,7 @@ function CustomTooltip({ active, payload, label }: any) {
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="font-body text-xs uppercase tracking-wider text-[#C5BCA1]">Zone</span>
-          <span className="font-body text-xs" style={{ color: data.zoneColor }}>
+          <span className="font-body text-xs text-foreground">
             {data.zoneName}
           </span>
         </div>
@@ -100,10 +99,10 @@ export function PowerChart({ chartData, cp }: PowerChartProps) {
     return (
       <div className="flex h-full items-center justify-center rounded border border-border bg-card card-glow">
         <div className="text-center">
-          <p className="font-heading text-lg font-bold uppercase tracking-wider text-[#8B7355]/50 mb-1">
+          <p className="font-heading text-lg font-bold uppercase tracking-wider text-muted-foreground mb-1">
             Power / MPA Timeline
           </p>
-          <p className="font-body text-sm text-[#8B7355]/40">
+          <p className="font-body text-sm text-muted-foreground">
             Configure your athlete signature and generate a workout to see the chart
           </p>
         </div>
@@ -119,7 +118,7 @@ export function PowerChart({ chartData, cp }: PowerChartProps) {
       <ResponsiveContainer width="100%" height={400}>
         <ComposedChart
           data={dataPoints}
-          margin={{ top: 10, right: 10, bottom: 10, left: 10 }}
+          margin={{ top: 10, right: 64, bottom: 10, left: 10 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"
@@ -162,7 +161,7 @@ export function PowerChart({ chartData, cp }: PowerChartProps) {
             tickFormatter={formatChartTime}
             ticks={xTicks}
             tick={{
-              fill: "#8B7355",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
               fontFamily: "var(--font-jetbrains-mono)",
             }}
@@ -172,7 +171,7 @@ export function PowerChart({ chartData, cp }: PowerChartProps) {
           <YAxis
             domain={[0, yMax]}
             tick={{
-              fill: "#8B7355",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
               fontFamily: "var(--font-jetbrains-mono)",
             }}
@@ -182,7 +181,7 @@ export function PowerChart({ chartData, cp }: PowerChartProps) {
               value: "Watts",
               angle: -90,
               position: "insideLeft",
-              fill: "#8B7355",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
               fontFamily: "var(--font-ibm-plex-sans)",
             }}

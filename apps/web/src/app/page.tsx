@@ -52,7 +52,7 @@ export default function DashboardPage() {
   if (!isLoaded) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="font-mono text-sm text-[#8B7355] animate-pulse">
+        <div className="font-mono text-sm text-muted-foreground animate-pulse">
           Loading...
         </div>
       </div>
@@ -95,10 +95,10 @@ export default function DashboardPage() {
           {/* Error display */}
           {workout.error && (
             <div className="rounded border border-destructive/30 bg-destructive/10 p-4 animate-fade-in-up">
-              <p className="font-heading text-sm font-bold uppercase tracking-wider text-destructive mb-1">
+              <p className="font-heading text-sm font-bold uppercase tracking-wider text-destructive-text mb-1">
                 Generation Failed
               </p>
-              <p className="font-body text-xs text-destructive/80">
+              <p className="font-body text-xs text-destructive-text">
                 {workout.error}
               </p>
             </div>

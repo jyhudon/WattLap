@@ -30,7 +30,7 @@ function MPABattery({ pct }: { pct: number }) {
           style={{ width: `${Math.max(2, pct)}%` }}
         />
       </div>
-      <span className="font-mono text-[10px] tabular-nums text-[#8B7355]">
+      <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
         {pct}%
       </span>
     </div>
@@ -51,7 +51,7 @@ function EventTag({ event }: { event: RaceStoryEvent }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-body text-[#8B7355]">
+    <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-body text-muted-foreground">
       <EventIcon type={event.type} />
       {event.name}
     </span>
@@ -80,7 +80,7 @@ export function SectorTable({ data }: RaceStoryProps) {
             {/* Top row: sector number + name | duration */}
             <div className="flex items-start justify-between mb-2">
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-[10px] text-[#8B7355] tabular-nums">
+                <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
                   S{row.index}
                 </span>
                 <span className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
@@ -104,9 +104,8 @@ export function SectorTable({ data }: RaceStoryProps) {
             {/* Bottom row: zone pill | MPA battery */}
             <div className="flex items-center justify-between">
               <div
-                className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider"
+                className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-foreground"
                 style={{
-                  color: row.zoneColor,
                   backgroundColor: row.zoneColor + "20",
                 }}
               >

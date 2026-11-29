@@ -23,7 +23,7 @@ function MetricRow({ label, value, unit }: MetricRowProps) {
           {value}
         </span>
         {unit && (
-          <span className="font-mono text-[10px] text-[#8B7355]">{unit}</span>
+          <span className="font-mono text-[10px] text-muted-foreground">{unit}</span>
         )}
       </div>
     </div>
