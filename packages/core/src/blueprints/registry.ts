@@ -47,6 +47,9 @@ export type LoadBlueprintResult = {
 
 const registry = new Map<string, RaceRegistryEntry>();
 
+/** Original race files, kept for display (gradients, real km, tactical notes). */
+const rawBlueprints = new Map<string, RawRaceBlueprint>();
+
 /**
  * Register a race config with UI metadata.
  * Overwrites any existing entry with the same id.
@@ -65,6 +68,7 @@ export function registerRace(
     builtIn: meta.builtIn ?? false,
   };
   registry.set(id, entry);
+  rawBlueprints.delete(id);
   return entry;
 }
 
@@ -80,6 +84,14 @@ export function getRaceConfig(id: string): RaceConfig | undefined {
  */
 export function getRaceEntry(id: string): RaceRegistryEntry | undefined {
   return registry.get(id);
+}
+
+/**
+ * Get the original race file by race id. Undefined when the race was
+ * registered without one. Read-only: do not modify the returned object.
+ */
+export function getRawBlueprint(id: string): RawRaceBlueprint | undefined {
+  return rawBlueprints.get(id);
 }
 
 /**
@@ -126,6 +138,7 @@ export function loadAndRegisterBlueprint(json: unknown): LoadBlueprintResult {
     durationRange,
     builtIn: false,
   });
+  rawBlueprints.set(id, raw);
 
   return { ok: true, id, entry };
 }
@@ -137,6 +150,7 @@ export function loadAndRegisterBlueprint(json: unknown): LoadBlueprintResult {
 export function unregisterRace(id: string): boolean {
   const entry = registry.get(id);
   if (!entry || entry.builtIn) return false;
+  rawBlueprints.delete(id);
   return registry.delete(id);
 }
 
@@ -191,6 +205,7 @@ function seedBuiltInRace(json: unknown, fallbackRaceType: string): void {
     durationRange: [60, 180],
     builtIn: true,
   });
+  rawBlueprints.set(id, raw);
 }
 
 seedBuiltInRace(tourOfFlandersData, "Cobbled Classic");

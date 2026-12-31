@@ -299,6 +299,7 @@ function placedToTimelineEvent(placed: PlacedEvent): TimelineEvent {
     start_time_s: placed.start_s,
     end_time_s: placed.end_s,
     event_type: placed.event_type,
+    event_id: placed.event_id,
     power_profile: placed.frames.map((f) => f.power),
     xss_contribution: {
       low: placed.xss_contributed.low,

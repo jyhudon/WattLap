@@ -22,6 +22,8 @@ export interface WorkoutState {
   diagnostics: WorkoutDiagnostics | null;
   athlete: FitnessSignature | null;
   skeleton: CourseSkeleton | null;
+  /** Race this result was generated for */
+  raceId: string | null;
   chartData: TransformedChartData | null;
   sectorTableData: SectorTableRow[] | null;
   raceStoryData: RaceStoryRow[] | null;
@@ -38,6 +40,7 @@ export function useWorkout() {
     diagnostics: null,
     athlete: null,
     skeleton: null,
+    raceId: null,
     chartData: null,
     sectorTableData: null,
     raceStoryData: null,
@@ -81,6 +84,7 @@ export function useWorkout() {
           diagnostics: result.diagnostics,
           athlete,
           skeleton,
+          raceId: input.raceId,
           chartData,
           sectorTableData,
           raceStoryData,
@@ -106,6 +110,7 @@ export function useWorkout() {
       diagnostics: null,
       athlete: null,
       skeleton: null,
+      raceId: null,
       chartData: null,
       sectorTableData: null,
       raceStoryData: null,

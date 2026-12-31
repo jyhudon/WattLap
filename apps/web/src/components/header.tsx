@@ -4,9 +4,11 @@ import { Activity } from "lucide-react";
 
 interface HeaderProps {
   athleteName: string;
+  courseViewOn: boolean;
+  onCourseViewChange: (on: boolean) => void;
 }
 
-export function Header({ athleteName }: HeaderProps) {
+export function Header({ athleteName, courseViewOn, onCourseViewChange }: HeaderProps) {
   return (
     <header className="flex h-14 items-center justify-between border-b border-border bg-card/80 px-6 backdrop-blur-sm">
       {/* Logo with hex icon */}
@@ -27,8 +29,19 @@ export function Header({ athleteName }: HeaderProps) {
         </span>
       </div>
 
-      {/* Athlete indicator */}
       <div className="flex items-center gap-2">
+        <button
+          role="switch"
+          aria-checked={courseViewOn}
+          onClick={() => onCourseViewChange(!courseViewOn)}
+          className="mr-3 flex cursor-pointer items-center gap-2 font-body text-sm text-[#C5BCA1]"
+        >
+          Course view
+          <span className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${courseViewOn ? "bg-[#5A7256]" : "bg-[#8B7355]/40"}`}>
+            <span className={`h-4 w-4 rounded-full bg-white transition-transform ${courseViewOn ? "translate-x-4" : ""}`} />
+          </span>
+        </button>
+        {/* Athlete indicator */}
         {athleteName && (
           <span className="font-body text-sm text-[#C5BCA1]">
             {athleteName}

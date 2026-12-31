@@ -7,6 +7,7 @@ export {
   registerRace,
   getRaceConfig,
   getRaceEntry,
+  getRawBlueprint,
   listRaces,
   loadAndRegisterBlueprint,
   unregisterRace,

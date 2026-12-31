@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { getRawBlueprint } from "@wattlap/core";
 import { Header } from "@/components/header";
 import { InputPanel } from "@/components/input-panel";
 import { PowerChart } from "@/components/power-chart";
@@ -10,6 +12,13 @@ import { SummaryCard } from "@/components/summary-card";
 import { ExportButtons } from "@/components/export-buttons";
 import { useAthleteProfile } from "@/hooks/use-athlete-profile";
 import { useWorkout } from "@/hooks/use-workout";
+import { useCourseViewSetting } from "@/hooks/use-course-view-setting";
+import type { CourseWorkout } from "@/modules/course-view/types";
+
+// Optional module: its code is requested only when the switch is on
+const CourseView = dynamic(() => import("@/modules/course-view/course-view"), { ssr: false });
+
+const BIKE_WEIGHT_KG = 8;
 
 export default function DashboardPage() {
   // Athlete profile (persisted)
@@ -35,6 +44,25 @@ export default function DashboardPage() {
 
   // Workout generation
   const workout = useWorkout();
+
+  // Optional course view (reads the finished workout, never changes it)
+  const [courseViewOn, setCourseViewOn] = useCourseViewSetting();
+  const { timeline, skeleton, athlete, raceId: riddenRaceId } = workout;
+  const riderWeightKg = tier === "estimate" ? estimateInputs.bodyWeightKg : undefined;
+  const courseWorkout = useMemo<CourseWorkout | null>(
+    () =>
+      courseViewOn && timeline && skeleton && athlete && riddenRaceId
+        ? {
+            raceId: riddenRaceId,
+            timeline,
+            skeleton,
+            athlete,
+            blueprint: getRawBlueprint(riddenRaceId),
+            systemWeightKg: riderWeightKg ? riderWeightKg + BIKE_WEIGHT_KG : undefined,
+          }
+        : null,
+    [courseViewOn, timeline, skeleton, athlete, riddenRaceId, riderWeightKg],
+  );
 
   const handleGenerate = () => {
     workout.generate({
@@ -64,7 +92,11 @@ export default function DashboardPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header athleteName={profile.name} />
+      <Header
+        athleteName={profile.name}
+        courseViewOn={courseViewOn}
+        onCourseViewChange={setCourseViewOn}
+      />
 
       <main className="flex flex-1 flex-col gap-5 p-5 lg:flex-row">
         {/* Left Sidebar — Input Panel */}
@@ -119,6 +151,9 @@ export default function DashboardPage() {
             />
           </div>
 
+          {/* Course view (optional module) */}
+          {courseViewOn && <CourseView workout={courseWorkout} />}
+
           {/* Results */}
           {hasResults && (
             <>
@@ -127,6 +162,7 @@ export default function DashboardPage() {
                 timeline={workout.timeline!}
                 diagnostics={workout.diagnostics!}
                 athlete={workout.athlete!}
+                courseWorkout={courseWorkout}
               />
 
               {/* Two-column: left (Energy + Summary), right (Race Story) */}

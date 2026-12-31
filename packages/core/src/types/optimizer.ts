@@ -50,6 +50,8 @@ export interface TimelineEvent {
   end_time_s: number;
   /** Type of event */
   event_type: string;
+  /** Label of the course or race event placed here (read-only, for display) */
+  event_id?: string;
   /** Second-by-second power values in watts */
   power_profile: number[];
   /** XSS contributed by this event */
