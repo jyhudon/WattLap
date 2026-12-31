@@ -21,6 +21,7 @@ Three classics ship out of the box:
 - **Tour of Flanders** — short explosive climbs, long cobbled sectors, repeated accelerations
 - **Strade Bianche** — sustained gravel climbs, technical terrain, late race attrition
 - **Paris-Roubaix** — prolonged cobbled sectors, flat high-speed efforts, endurance over explosivity
+- **Amstel Gold Race** — repeated short climbs with little recovery, building to the Keutenberg and Cauberg
 
 Each race is available at three difficulty levels: **Endurance**, **Race Prep**, and **Full Gas**.
 

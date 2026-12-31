@@ -1,0 +1,1134 @@
+{
+  "schema_version": "1.1",
+  "race_name": "Amstel Gold Race",
+  "edition": 2024,
+  "category": "WT",
+  "total_distance_km": 253.6,
+  "total_elevation_gain_m": 3290,
+  "start_city": "Maastricht",
+  "finish_city": "Berg en Terblijt (Valkenburg)",
+  "race_type": "one_day_classic",
+  "winner_time_min": 358,
+  "primary_feature_type": "short_climb",
+  "surface_character": "Entirely paved throughout — smooth asphalt roads and steep tarmac hellingen. No cobbles, no gravel. Grip is reliable in dry conditions but wet descents between hellingen carry significant risk on narrow Limburg lanes.",
+  "notes": "A puncher's race decided by accumulation: 33 hellingen over 254 km, a finale of six climbs in 23 km ending on the Keutenberg, and a last loop over the Cauberg, Geulhemmerberg and Bemelerberg.",
+  "difficulty_levels": {
+    "description": "Three rider-archetype profiles each defining XERT Focus Duration per sector. Focus seconds decrease S1→S6 within each profile. For each sector endurance > race_prep > full_gas. Amstel Gold demands explosive puncheur capacity — focus durations escalate steeply toward the Eyserbosweg (S5) and the Keutenberg and Cauberg finale (S6).",
+    "profiles": {
+      "endurance": {
+        "label": "Endurance Rider",
+        "rider_archetype": "Amateur endurance rider. Aerobic base throughout. Hellingen ridden at sub-threshold tempo. HIE conserved. No MPA depletion. Long steady effort emphasis — treats Amstel as a hard gran fondo.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 3600,
+            "focus_label": "Endurance"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 2400,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 900,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          }
+        ]
+      },
+      "race_prep": {
+        "label": "Competitive Age-Grouper",
+        "rider_archetype": "Competitive age-group racer targeting threshold and VO2max exposure on key climbs. Controlled HIE expenditure. Anaerobic demand introduced on Keutenberg and Cauberg passages.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 1200,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 720,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 240,
+            "focus_label": "Puncheur"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 120,
+            "focus_label": "Attacker"
+          }
+        ]
+      },
+      "full_gas": {
+        "label": "WorldTour Simulation",
+        "rider_archetype": "Elite / WorldTour simulation. Maximum HIE depletion on decisive climbs. Race-accurate power demands at each feature. Mirrors pro race execution — Keutenberg and final Cauberg are full MPA draws.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 900,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 180,
+            "focus_label": "Puncheur"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 120,
+            "focus_label": "Attacker"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 60,
+            "focus_label": "Sprint"
+          }
+        ]
+      }
+    }
+  },
+  "sectors": [
+    {
+      "id": 1,
+      "name": "The Maastricht Truce",
+      "description": "Neutralised rollout from Maastricht, then a loop north through the first easy hellingen. Peloton intact, the breakaway forms, nobody of consequence is dropped.",
+      "km_start": 0,
+      "km_end": 57.0,
+      "duration_min": 81,
+      "race_proportion": 0.225,
+      "baseline_IF": 0.75,
+      "character": "Low-intensity rollout with three easy rises to wake the legs. Positioning and breakaway diplomacy dominate. Sub-threshold almost throughout.",
+      "ds_message": "Conserve every kilojoule. Eat, drink, hold a place in the top 40 wheels. If a group with no favourites goes, let it go.",
+      "summary_counts": {
+        "features_count": 4,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 3,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S1_F1",
+          "name": "Neutral Start",
+          "feature_type": "neutral_start",
+          "surface": "paved",
+          "length_km": 0,
+          "km_in_race": 0,
+          "duration_range_min": [
+            10,
+            10
+          ],
+          "typical_IF": 0.7,
+          "peak_IF": 0.8,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 49,
+          "intensity_modifiers": [],
+          "intensity_model": {
+            "type": "IF_ramp",
+            "start_IF": 0.6,
+            "end_IF": 0.8
+          },
+          "sector_proportion": 0.123,
+          "gap_to_next_min": [
+            7,
+            9
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "Controlled rollout. No efforts. Establish team position. Eat and check equipment."
+        },
+        {
+          "id": "S1_F2",
+          "name": "Maasberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.6,
+          "km_in_race": 12.3,
+          "elevation_gain_m": 25,
+          "gradient_avg_pct": 4.2,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 0.86,
+          "peak_IF": 1.02,
+          "peak_surge_duration_s": [
+            10,
+            25
+          ],
+          "typical_xssr": 74,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.019,
+          "gap_to_next_min": [
+            22.5,
+            30.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "First helling of the day. Nobody is tired, so roll over it in the wheels."
+        },
+        {
+          "id": "S1_F3",
+          "name": "Adsteeg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.5,
+          "km_in_race": 32.1,
+          "elevation_gain_m": 27,
+          "gradient_avg_pct": 5.4,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 0.88,
+          "peak_IF": 1.05,
+          "peak_surge_duration_s": [
+            10,
+            25
+          ],
+          "typical_xssr": 77,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.019,
+          "gap_to_next_min": [
+            19.0,
+            26.0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Short rise through the village. Hold position and let the breakaway fight for itself."
+        },
+        {
+          "id": "S1_F4",
+          "name": "Bergseweg",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 2.7,
+          "km_in_race": 49.1,
+          "elevation_gain_m": 89,
+          "gradient_avg_pct": 3.3,
+          "gradient_max_pct": 8.4,
+          "duration_range_min": [
+            5,
+            6
+          ],
+          "typical_IF": 0.86,
+          "peak_IF": 1.0,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 74,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.068,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Long and shallow. We ride it at tempo and drink at the top."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Limburg Baptism",
+      "description": "South into the real hill country. Long drags and the first pass of the Loorberg introduce the race's rhythm and thin the back of the peloton.",
+      "km_start": 57.0,
+      "km_end": 109.6,
+      "duration_min": 74,
+      "race_proportion": 0.207,
+      "baseline_IF": 0.8,
+      "character": "Sawtooth tempo to threshold on steady climbs separated by fast rolling roads. No decisive selection, but attrition begins here.",
+      "ds_message": "Leaders stay in the top 30 and never touch the wind. Domestiques absorb every surge.",
+      "summary_counts": {
+        "features_count": 3,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 3,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S2_F1",
+          "name": "Wolfsberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.8,
+          "km_in_race": 86.3,
+          "elevation_gain_m": 35,
+          "gradient_avg_pct": 4.4,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 0.93,
+          "peak_IF": 1.1,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 86,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.027,
+          "gap_to_next_min": [
+            2.0,
+            3.0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "The pace lifts into the Loorberg from here. Move up before the bottom."
+        },
+        {
+          "id": "S2_F2",
+          "name": "Loorberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.5,
+          "km_in_race": 89.5,
+          "elevation_gain_m": 82,
+          "gradient_avg_pct": 5.5,
+          "gradient_max_pct": 9,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.12,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.047,
+          "gap_to_next_min": [
+            12.0,
+            16.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "First look at a climb that opens the finale later. Learn it and spend nothing."
+        },
+        {
+          "id": "S2_F3",
+          "name": "Schweibergerweg",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 2.9,
+          "km_in_race": 102.0,
+          "elevation_gain_m": 113,
+          "gradient_avg_pct": 3.9,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            5,
+            7
+          ],
+          "typical_IF": 0.92,
+          "peak_IF": 1.08,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 85,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.081,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Long and steady. Leaders ride their own rhythm just below threshold."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Three Borders Grind",
+      "description": "The highest ground of the race, around the Drielandenpunt. The longest climbs come here one after another and wear the helpers down.",
+      "km_start": 109.6,
+      "km_end": 143.7,
+      "duration_min": 48,
+      "race_proportion": 0.135,
+      "baseline_IF": 0.82,
+      "character": "Sustained threshold work on the longest climbs of the day with short recoveries. Punishing, but not yet decisive.",
+      "ds_message": "Use the helpers now to set the pace. Leaders ride at their own rhythm and save the punches for the finale.",
+      "summary_counts": {
+        "features_count": 4,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S3_F1",
+          "name": "Camerig",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 4.3,
+          "km_in_race": 109.6,
+          "elevation_gain_m": 163,
+          "gradient_avg_pct": 3.8,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            8,
+            10
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.1,
+          "peak_surge_duration_s": [
+            25,
+            45
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.188,
+          "gap_to_next_min": [
+            5.0,
+            6.5
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "The longest climb of the race. We ride it at a steady high tempo with no accelerations."
+        },
+        {
+          "id": "S3_F2",
+          "name": "Drielandenpunt",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 3.7,
+          "km_in_race": 120.1,
+          "elevation_gain_m": 141,
+          "gradient_avg_pct": 3.8,
+          "gradient_max_pct": 9,
+          "duration_range_min": [
+            7,
+            9
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.12,
+          "peak_surge_duration_s": [
+            25,
+            45
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.167,
+          "gap_to_next_min": [
+            3.5,
+            4.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Up to the three-country point. Stay near the front, because the descent splits groups."
+        },
+        {
+          "id": "S3_F3",
+          "name": "Vijlenerbos",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 1.8,
+          "km_in_race": 128.5,
+          "elevation_gain_m": 92,
+          "gradient_avg_pct": 5.1,
+          "gradient_max_pct": 11,
+          "duration_range_min": [
+            4,
+            5
+          ],
+          "typical_IF": 0.97,
+          "peak_IF": 1.14,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 94,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.094,
+          "gap_to_next_min": [
+            5.0,
+            6.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Through the forest on narrow roads. Position matters more than power."
+        },
+        {
+          "id": "S3_F4",
+          "name": "Eperheide",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 2.3,
+          "km_in_race": 135.7,
+          "elevation_gain_m": 104,
+          "gradient_avg_pct": 4.5,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            4.5,
+            6
+          ],
+          "typical_IF": 0.96,
+          "peak_IF": 1.13,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 92,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.109,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Last of the long ones. Finish it with the leaders fresh and fed."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "The Limburg Labyrinth",
+      "description": "Ten hellingen in under 60 km, the six that matter most ridden here, including the first Cauberg and the first crossing of the finish line. This is where the race thins to the riders who can win.",
+      "km_start": 143.7,
+      "km_end": 202.1,
+      "duration_min": 82,
+      "race_proportion": 0.23,
+      "baseline_IF": 0.83,
+      "character": "Repeated punches above threshold with short, incomplete recovery. Fatigue accumulates climb after climb and the early attacks begin.",
+      "ds_message": "Leaders in the front 15 from the Gulperberg on. Answer the top five favourites at once and leave the rest to the chase.",
+      "summary_counts": {
+        "features_count": 6,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 6,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S4_F1",
+          "name": "Gulperberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.7,
+          "km_in_race": 143.7,
+          "elevation_gain_m": 57,
+          "gradient_avg_pct": 8.1,
+          "gradient_max_pct": 15,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.22,
+          "peak_surge_duration_s": [
+            15,
+            35
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.024,
+          "gap_to_next_min": [
+            11.5,
+            15.0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "A steep wall that opens the block. Top 15 at the base, then ride it cleanly."
+        },
+        {
+          "id": "S4_F2",
+          "name": "Huls",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.0,
+          "km_in_race": 154.5,
+          "elevation_gain_m": 77,
+          "gradient_avg_pct": 7.7,
+          "gradient_max_pct": 12,
+          "duration_range_min": [
+            2.5,
+            3.5
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.2,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.037,
+          "gap_to_next_min": [
+            4.0,
+            5.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Steep through Simpelveld. The first real accelerations come here."
+        },
+        {
+          "id": "S4_F3",
+          "name": "Vrakelberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.7,
+          "km_in_race": 160.0,
+          "elevation_gain_m": 55,
+          "gradient_avg_pct": 7.9,
+          "gradient_max_pct": 13,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.22,
+          "peak_surge_duration_s": [
+            15,
+            35
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.024,
+          "gap_to_next_min": [
+            12.0,
+            16.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Short and hard. Third or fourth wheel going in, no gaps on the way out."
+        },
+        {
+          "id": "S4_F4",
+          "name": "Cauberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.2,
+          "km_in_race": 171.5,
+          "elevation_gain_m": 70,
+          "gradient_avg_pct": 5.8,
+          "gradient_max_pct": 12,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.03,
+          "peak_IF": 1.24,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 106,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.03,
+          "gap_to_next_min": [
+            3.5,
+            4.5
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "First time up the Cauberg. Controlled effort, and mark who looks strong."
+        },
+        {
+          "id": "S4_F5",
+          "name": "Geulhemmerberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.0,
+          "km_in_race": 176.0,
+          "elevation_gain_m": 62,
+          "gradient_avg_pct": 6.2,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.0,
+          "peak_IF": 1.17,
+          "peak_surge_duration_s": [
+            15,
+            35
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.03,
+          "gap_to_next_min": [
+            13.0,
+            17.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Straight into the local loop. Hold the wheel and note where the road pinches."
+        },
+        {
+          "id": "S4_F6",
+          "name": "Bemelerberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.9,
+          "km_in_race": 188.5,
+          "elevation_gain_m": 45,
+          "gradient_avg_pct": 5.0,
+          "gradient_max_pct": 6,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.99,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 98,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.03,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Rehearsal for the last climb of the day. Remember this gradient."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "The Eyserbosweg Hammer",
+      "description": "Five climbs in 18 km: Loorberg, Gulperberg, Kruisberg, Eyserbosweg, Fromberg. The finale opens here and the front group forms.",
+      "km_start": 202.1,
+      "km_end": 225.3,
+      "duration_min": 33,
+      "race_proportion": 0.091,
+      "baseline_IF": 0.86,
+      "character": "The densest sequence of the race. Double-digit ramps come faster than anyone can recover, and the Keutenberg follows directly.",
+      "ds_message": "Every resource goes into this block. Leaders are front five at the base of the Kruisberg and stay there. We must arrive at the Keutenberg already in the front group.",
+      "summary_counts": {
+        "features_count": 5,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 5,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S5_F1",
+          "name": "Loorberg — 2nd Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.5,
+          "km_in_race": 202.1,
+          "elevation_gain_m": 82,
+          "gradient_avg_pct": 5.5,
+          "gradient_max_pct": 9,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.22,
+          "peak_surge_duration_s": [
+            20,
+            45
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [
+            "repeated_passage"
+          ],
+          "sector_proportion": 0.106,
+          "gap_to_next_min": [
+            5.0,
+            6.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "This opens the finale. Attacks start here, so we ride at the front."
+        },
+        {
+          "id": "S5_F2",
+          "name": "Gulperberg — 2nd Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.7,
+          "km_in_race": 208.7,
+          "elevation_gain_m": 57,
+          "gradient_avg_pct": 8.1,
+          "gradient_max_pct": 18,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 1.08,
+          "peak_IF": 1.32,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 117,
+          "intensity_modifiers": [
+            "repeated_passage"
+          ],
+          "sector_proportion": 0.061,
+          "gap_to_next_min": [
+            4.0,
+            5.5
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "The last helpers empty themselves here to put leaders in place."
+        },
+        {
+          "id": "S5_F3",
+          "name": "Kruisberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.8,
+          "km_in_race": 213.4,
+          "elevation_gain_m": 60,
+          "gradient_avg_pct": 7.5,
+          "gradient_max_pct": 17,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.08,
+          "peak_IF": 1.34,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 117,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.076,
+          "gap_to_next_min": [
+            0.5,
+            1
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Narrow and steep. Front five at the base, because the Eyserbosweg follows at once."
+        },
+        {
+          "id": "S5_F4",
+          "name": "Eyserbosweg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 215.6,
+          "elevation_gain_m": 89,
+          "gradient_avg_pct": 8.1,
+          "gradient_max_pct": 16,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.1,
+          "peak_IF": 1.36,
+          "peak_surge_duration_s": [
+            25,
+            45
+          ],
+          "typical_xssr": 121,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.106,
+          "gap_to_next_min": [
+            2.5,
+            3.0
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "A regular launch point for the winning moves of the race.",
+          "tactical_note": "The hardest climb after the Keutenberg. Full commitment on the upper ramps."
+        },
+        {
+          "id": "S5_F5",
+          "name": "Fromberg",
+          "feature_type": "climb",
+          "surface": "paved",
+          "length_km": 1.6,
+          "km_in_race": 220.0,
+          "elevation_gain_m": 64,
+          "gradient_avg_pct": 4.0,
+          "gradient_max_pct": 9,
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.0,
+          "peak_IF": 1.18,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.106,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Not steep, but legs are empty. Keep the tempo high enough to discourage the chase."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "The Keutenberg Reckoning",
+      "description": "The Keutenberg makes the selection, then the last local loop decides it: Cauberg, Geulhemmerberg, Bemelerberg and the run to the line in Berg en Terblijt.",
+      "km_start": 225.3,
+      "km_end": 253.6,
+      "duration_min": 40,
+      "race_proportion": 0.112,
+      "baseline_IF": 0.88,
+      "character": "Maximal efforts on tired legs, starting with the 22% ramp of the Keutenberg, then three short climbs and a full sprint. MPA is drawn down to the finish.",
+      "ds_message": "This is the moment. Go over the Keutenberg with the best or the race is gone. Hit the Cauberg hard, stay with every move on the Geulhemmerberg, attack or follow on the Bemelerberg, then sprint for the line.",
+      "summary_counts": {
+        "features_count": 5,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S6_F1",
+          "name": "Keutenberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.7,
+          "km_in_race": 225.3,
+          "elevation_gain_m": 95,
+          "gradient_avg_pct": 5.6,
+          "gradient_max_pct": 22,
+          "duration_range_min": [
+            3.5,
+            4.5
+          ],
+          "typical_IF": 1.12,
+          "peak_IF": 1.4,
+          "peak_surge_duration_s": [
+            25,
+            50
+          ],
+          "typical_xssr": 125,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.1,
+          "gap_to_next_min": [
+            7.0,
+            9.5
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "The steepest climb of the race. In 2024 the winning group took shape around here, about 30 km from the line.",
+          "tactical_note": "The steep part comes first, at up to 22%. Commit from the bottom and keep pushing over the flatter top, where the gaps are made."
+        },
+        {
+          "id": "S6_F2",
+          "name": "Cauberg — Final Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.2,
+          "km_in_race": 234.1,
+          "elevation_gain_m": 70,
+          "gradient_avg_pct": 5.8,
+          "gradient_max_pct": 12,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.12,
+          "peak_IF": 1.42,
+          "peak_surge_duration_s": [
+            25,
+            50
+          ],
+          "typical_xssr": 125,
+          "intensity_modifiers": [
+            "repeated_passage",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.062,
+          "gap_to_next_min": [
+            3.0,
+            4.5
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "The most famous climb of the race. It was the finishing climb from 2003 to 2012.",
+          "tactical_note": "All-out over the steep middle section. If a gap opens, we drive it."
+        },
+        {
+          "id": "S6_F3",
+          "name": "Geulhemmerberg — Final Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.0,
+          "km_in_race": 238.5,
+          "elevation_gain_m": 62,
+          "gradient_avg_pct": 6.2,
+          "gradient_max_pct": 10,
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.08,
+          "peak_IF": 1.35,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 117,
+          "intensity_modifiers": [
+            "repeated_passage"
+          ],
+          "sector_proportion": 0.062,
+          "gap_to_next_min": [
+            10.0,
+            13.0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Follow every move. Nobody gets ten metres here."
+        },
+        {
+          "id": "S6_F4",
+          "name": "Bemelerberg — Final Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.9,
+          "km_in_race": 248.4,
+          "elevation_gain_m": 45,
+          "gradient_avg_pct": 5.0,
+          "gradient_max_pct": 6,
+          "duration_range_min": [
+            1.5,
+            2.5
+          ],
+          "typical_IF": 1.14,
+          "peak_IF": 1.45,
+          "peak_surge_duration_s": [
+            20,
+            45
+          ],
+          "typical_xssr": 130,
+          "intensity_modifiers": [
+            "repeated_passage",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.05,
+          "gap_to_next_min": [
+            4.0,
+            5.5
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "The last climb, about 5 to 7 km from the line. The final chance to go before the sprint."
+        },
+        {
+          "id": "S6_F5",
+          "name": "Finishing Straight — Berg en Terblijt",
+          "feature_type": "finishing_straight",
+          "surface": "paved",
+          "length_km": 0.3,
+          "km_in_race": 253.3,
+          "elevation_gain_m": 0,
+          "gradient_avg_pct": 0,
+          "gradient_max_pct": 2,
+          "duration_range_min": [
+            0.5,
+            1
+          ],
+          "typical_IF": 1.2,
+          "peak_IF": 1.7,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 144,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.019,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "In 2024 Tom Pidcock won here from a group of four.",
+          "tactical_note": "Empty the tank. Sprint to the line."
+        }
+      ]
+    }
+  ]
+}
