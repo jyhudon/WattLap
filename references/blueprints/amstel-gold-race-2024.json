@@ -1,0 +1,797 @@
+{
+  "schema_version": "1.1",
+  "race_name": "Amstel Gold Race",
+  "edition": 2024,
+  "category": "WT",
+  "total_distance_km": 253.9,
+  "total_elevation_gain_m": 3850,
+  "start_city": "Maastricht",
+  "finish_city": "Valkenburg",
+  "race_type": "one_day_classic",
+  "winner_time_min": 352,
+  "primary_feature_type": "short_climb",
+  "surface_character": "Entirely paved throughout — smooth asphalt roads and steep tarmac hellingen. No cobbles, no gravel. Grip is reliable in dry conditions but wet descents between hellingen carry significant risk on narrow Limburg lanes.",
+  "notes": "A puncher's race decided by accumulation: 34 hellingen across 254 km strip the peloton through progressive fatigue, with the Keutenberg as the race's executioner and three Cauberg passages as the courtroom where the verdict is delivered.",
+  "difficulty_levels": {
+    "description": "Three rider-archetype profiles each defining XERT Focus Duration per sector. Focus seconds decrease S1→S6 within each profile. For each sector endurance > race_prep > full_gas. Amstel Gold demands explosive puncheur capacity — focus durations escalate steeply toward Keutenberg (S4) and the Cauberg finale (S6).",
+    "profiles": {
+      "endurance": {
+        "label": "Endurance Rider",
+        "rider_archetype": "Amateur endurance rider. Aerobic base throughout. Hellingen ridden at sub-threshold tempo. HIE conserved. No MPA depletion. Long steady effort emphasis — treats Amstel as a hard gran fondo.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 3600,
+            "focus_label": "Endurance"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 2400,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 900,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          }
+        ]
+      },
+      "race_prep": {
+        "label": "Competitive Age-Grouper",
+        "rider_archetype": "Competitive age-group racer targeting threshold and VO2max exposure on key climbs. Controlled HIE expenditure. Anaerobic demand introduced on Keutenberg and Cauberg passages.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 1800,
+            "focus_label": "Tempo"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 1200,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 720,
+            "focus_label": "Sweet Spot"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 240,
+            "focus_label": "Puncheur"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 120,
+            "focus_label": "Attacker"
+          }
+        ]
+      },
+      "full_gas": {
+        "label": "WorldTour Simulation",
+        "rider_archetype": "Elite / WorldTour simulation. Maximum HIE depletion on decisive climbs. Race-accurate power demands at each feature. Mirrors pro race execution — Keutenberg and final Cauberg are full MPA draws.",
+        "sectors": [
+          {
+            "sector_id": 1,
+            "focus_seconds": 900,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 2,
+            "focus_seconds": 600,
+            "focus_label": "Climber"
+          },
+          {
+            "sector_id": 3,
+            "focus_seconds": 360,
+            "focus_label": "Puncheur-Climber"
+          },
+          {
+            "sector_id": 4,
+            "focus_seconds": 180,
+            "focus_label": "Puncheur"
+          },
+          {
+            "sector_id": 5,
+            "focus_seconds": 120,
+            "focus_label": "Attacker"
+          },
+          {
+            "sector_id": 6,
+            "focus_seconds": 60,
+            "focus_label": "Sprint"
+          }
+        ]
+      }
+    }
+  },
+  "sectors": [
+    {
+      "id": 1,
+      "name": "The Maastricht Truce",
+      "description": "Neutralised rollout from Maastricht onto the first rolling Limburg roads. Peloton intact, breakaway formation begins, first helling is a calibration tool not a selection point.",
+      "km_start": 0,
+      "km_end": 26,
+      "duration_min": 36,
+      "race_proportion": 0.10,
+      "baseline_IF": 0.75,
+      "character": "Low-intensity rollout with a single moderate helling to wake the legs. Peloton positioning and breakaway diplomacy dominate. Sub-threshold throughout.",
+      "ds_message": "Conserve every kilojoule. Eat, drink, establish position in the top 30-40 wheels. The Bemelerberg is a warm-up — if anyone goes off the front, let them go.",
+      "summary_counts": {
+        "features_count": 2,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 1,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S1_F1",
+          "name": "Neutral Start",
+          "feature_type": "neutral_start",
+          "surface": "paved",
+          "length_km": 0,
+          "km_in_race": 0,
+          "duration_range_min": [
+            10,
+            10
+          ],
+          "typical_IF": 0.70,
+          "peak_IF": 0.80,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 49,
+          "intensity_modifiers": [],
+          "intensity_model": {
+            "type": "IF_ramp",
+            "start_IF": 0.60,
+            "end_IF": 0.80
+          },
+          "sector_proportion": 0.278,
+          "gap_to_next_min": [
+            15,
+            20
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "Controlled rollout. No efforts. Establish team position. Eat and check equipment."
+        },
+        {
+          "id": "S1_F2",
+          "name": "Bemelerberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 22,
+          "elevation_gain_m": 70,
+          "gradient_avg_pct": 6.4,
+          "gradient_max_pct": 13.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.95,
+          "peak_IF": 1.10,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 90,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.097,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "historical_significance": "Traditional first helling of the race — sets the tone but has never been a decisive selection point.",
+          "tactical_note": "First real helling, no one is tired yet. Sit in the top 50 and absorb the pace. No digging required here."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Limburg Baptism",
+      "description": "Four hellingen in rapid succession introduce the race's punchy rhythm. Breakaways consolidate, the first peloton thinning begins, and teams pay their opening energy installments.",
+      "km_start": 26,
+      "km_end": 82,
+      "duration_min": 78,
+      "race_proportion": 0.22,
+      "baseline_IF": 0.80,
+      "character": "Sawtooth threshold pattern across four punchy climbs separated by fast rolling roads. Repeated accelerations above threshold without decisive selection — attrition begins here.",
+      "ds_message": "By end of sector we want leaders in a group of 60-80 with all key rivals accounted for. Domestiques absorb every surge. Leaders never touch the wind on transition roads.",
+      "summary_counts": {
+        "features_count": 4,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S2_F1",
+          "name": "Geulhemmerberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.8,
+          "km_in_race": 35,
+          "elevation_gain_m": 56,
+          "gradient_avg_pct": 7.0,
+          "gradient_max_pct": 15.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.96,
+          "peak_IF": 1.10,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 92,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.045,
+          "gap_to_next_min": [
+            20,
+            25
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Cover the pace, don't chase moves. Leaders stay in the top 30 wheels going into the base."
+        },
+        {
+          "id": "S2_F2",
+          "name": "Kruisberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.9,
+          "km_in_race": 52,
+          "elevation_gain_m": 68,
+          "gradient_avg_pct": 7.5,
+          "gradient_max_pct": 14.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 0.97,
+          "peak_IF": 1.12,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 94,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.045,
+          "gap_to_next_min": [
+            12,
+            16
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Tempo is rising. Stay with the front group. No wasted efforts chasing small splits that will come back."
+        },
+        {
+          "id": "S2_F3",
+          "name": "Eyserbosweg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.4,
+          "km_in_race": 63,
+          "elevation_gain_m": 126,
+          "gradient_avg_pct": 9.0,
+          "gradient_max_pct": 16.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            4,
+            5
+          ],
+          "typical_IF": 0.99,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            25,
+            45
+          ],
+          "typical_xssr": 98,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.058,
+          "gap_to_next_min": [
+            14,
+            18
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "historical_significance": "One of the longer early hellingen — often where the first peloton splits occur as pace lifts on the steeper upper ramps.",
+          "tactical_note": "Longer and steeper — this is where first cracks appear. Leaders ride clean rhythm at 97-99% FTP. No reactive surges unless a top rival attacks."
+        },
+        {
+          "id": "S2_F4",
+          "name": "Loorberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.5,
+          "km_in_race": 76,
+          "elevation_gain_m": 48,
+          "gradient_avg_pct": 9.5,
+          "gradient_max_pct": 17.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 0.99,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 98,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.032,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Short wall to close the sector. Punch over it cleanly. If a group forms at the top, latch on immediately."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Heerlense Grind",
+      "description": "The wearing-down block. Four hellingen over 56 km progressively drain the peloton, culminating in the Gulperberg — the longest sustained climb of the race and the first genuine selection point.",
+      "km_start": 82,
+      "km_end": 138,
+      "duration_min": 78,
+      "race_proportion": 0.22,
+      "baseline_IF": 0.82,
+      "character": "Sustained above-threshold accumulation across four climbs of increasing consequence. Domestiques are sacrificed. By the top of the Gulperberg, the front group should number 20-30 riders.",
+      "ds_message": "Gulperberg is the watershed. We want leaders exiting this sector in the front 10-15. Any remaining domestiques must pace leaders to the Keutenberg base with full reserves intact.",
+      "summary_counts": {
+        "features_count": 4,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 4,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S3_F1",
+          "name": "Sieberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.2,
+          "km_in_race": 88,
+          "elevation_gain_m": 96,
+          "gradient_avg_pct": 8.0,
+          "gradient_max_pct": 14.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            5
+          ],
+          "typical_IF": 0.99,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 98,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.051,
+          "gap_to_next_min": [
+            25,
+            32
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Race is thinning. Stay covered. Let remaining helpers control tempo on the lower slopes and save leaders for the top."
+        },
+        {
+          "id": "S3_F2",
+          "name": "Fromberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.5,
+          "km_in_race": 110,
+          "elevation_gain_m": 135,
+          "gradient_avg_pct": 9.0,
+          "gradient_max_pct": 14.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            4,
+            5
+          ],
+          "typical_IF": 1.00,
+          "peak_IF": 1.18,
+          "peak_surge_duration_s": [
+            25,
+            45
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.058,
+          "gap_to_next_min": [
+            15,
+            20
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "historical_significance": "Key mid-race helling — often the location of first attacks by breakaway hunters and aggressive domestiques.",
+          "tactical_note": "Leaders ride at 98-100% FTP, smooth. No reactive surges unless a top-5 rival attacks clear."
+        },
+        {
+          "id": "S3_F3",
+          "name": "Wolfsberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.9,
+          "km_in_race": 124,
+          "elevation_gain_m": 90,
+          "gradient_avg_pct": 10.0,
+          "gradient_max_pct": 17.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.20,
+          "peak_surge_duration_s": [
+            20,
+            35
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.045,
+          "gap_to_next_min": [
+            8,
+            12
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Steep and punchy — anticipate the acceleration at the base. Sit third or fourth wheel going in. No gaps tolerated on this one."
+        },
+        {
+          "id": "S3_F4",
+          "name": "Gulperberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 2.1,
+          "km_in_race": 132,
+          "elevation_gain_m": 158,
+          "gradient_avg_pct": 7.5,
+          "gradient_max_pct": 13.0,
+          "climb_category": "Cat3",
+          "duration_range_min": [
+            5,
+            7
+          ],
+          "typical_IF": 1.02,
+          "peak_IF": 1.22,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 104,
+          "intensity_modifiers": [
+            "race_decisive",
+            "first_passage"
+          ],
+          "sector_proportion": 0.077,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "Longest sustained climb in the race — the Gulperberg has historically been the first climb where a front group of genuine contenders is established.",
+          "tactical_note": "First genuine selection. Leaders ride controlled at 100-102% FTP. If the group shatters, drive into the front split immediately — do not wait."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "The Keutenberg Reckoning",
+      "description": "The race's executioner arrives. The Keutenberg — 0.8 km at 12.7% average, 22% maximum — is the steepest consistent gradient in the race and the moment alliances are broken. Three features close out the decisive selection phase.",
+      "km_start": 138,
+      "km_end": 183,
+      "duration_min": 63,
+      "race_proportion": 0.18,
+      "baseline_IF": 0.83,
+      "character": "Progressive intensity culminating in maximal anaerobic effort on the Keutenberg. Fatigue is substantial — leaders have 140+ km in the legs. Every watt above threshold costs disproportionately here.",
+      "ds_message": "Every resource goes to the Keutenberg. Leaders must be front-5 at the base — no exceptions. After Keutenberg, mark every rider who comes over the top — those are your rivals for the finish.",
+      "summary_counts": {
+        "features_count": 3,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 3,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S4_F1",
+          "name": "Camerig",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.7,
+          "km_in_race": 148,
+          "elevation_gain_m": 63,
+          "gradient_avg_pct": 9.0,
+          "gradient_max_pct": 18.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            2,
+            3
+          ],
+          "typical_IF": 1.03,
+          "peak_IF": 1.22,
+          "peak_surge_duration_s": [
+            15,
+            30
+          ],
+          "typical_xssr": 106,
+          "intensity_modifiers": [],
+          "sector_proportion": 0.040,
+          "gap_to_next_min": [
+            20,
+            25
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Final calibration before the Keutenberg. Smooth and controlled. Save everything — what comes next is the race's pivotal moment."
+        },
+        {
+          "id": "S4_F2",
+          "name": "Keutenberg",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 0.8,
+          "km_in_race": 165,
+          "elevation_gain_m": 102,
+          "gradient_avg_pct": 12.7,
+          "gradient_max_pct": 22.0,
+          "climb_category": "Cat3",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.12,
+          "peak_IF": 1.38,
+          "peak_surge_duration_s": [
+            20,
+            45
+          ],
+          "typical_xssr": 125,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.056,
+          "gap_to_next_min": [
+            17,
+            22
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "The Keutenberg is the most feared climb in the Amstel Gold Race — its unrelenting gradient at 22% maximum punishes any gap opened at the base and has been the site of race-winning attacks, including Pogačar's winning move in 2024.",
+          "tactical_note": "Race decisive. Leaders position top-5 wheels at the base. Commit fully from the bottom — 110-112% FTP sustained, peaks to 135-140% on the steepest ramp. This is where the race is won or lost."
+        },
+        {
+          "id": "S4_F3",
+          "name": "Cauberg — 1st Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 180,
+          "elevation_gain_m": 72,
+          "gradient_avg_pct": 6.5,
+          "gradient_max_pct": 11.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.00,
+          "peak_IF": 1.15,
+          "peak_surge_duration_s": [
+            20,
+            40
+          ],
+          "typical_xssr": 100,
+          "intensity_modifiers": [
+            "first_passage"
+          ],
+          "sector_proportion": 0.056,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "historical_significance": "The Cauberg is the iconic finishing climb of the Amstel Gold Race — climbed three times in the finale, each passage more decisive than the last.",
+          "tactical_note": "First Cauberg reconnaissance. Controlled effort — 98-100% FTP. Mark all rivals' responses. The next two passages will cost double."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "The Cauberg Carousel",
+      "description": "The race enters the finishing circuits. The Cauberg returns for its second passage — fatigue is maximal and every effort at threshold now costs double what it did three hours ago. This is where podium contenders separate from the rest.",
+      "km_start": 183,
+      "km_end": 224,
+      "duration_min": 57,
+      "race_proportion": 0.16,
+      "baseline_IF": 0.86,
+      "character": "Sustained high baseline with a single race-shaping Cauberg passage. Repeated-passage fatigue multiplier is fully active. Any attack on the second Cauberg sets up the decisive final passage.",
+      "ds_message": "One feature, full commitment. The second Cauberg is the acceleration that sets up the finale. Leaders ride above threshold. If a rival attacks, we go immediately — no hesitation.",
+      "summary_counts": {
+        "features_count": 1,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 1,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S5_F1",
+          "name": "Cauberg — 2nd Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 210,
+          "elevation_gain_m": 72,
+          "gradient_avg_pct": 6.5,
+          "gradient_max_pct": 11.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.06,
+          "peak_IF": 1.28,
+          "peak_surge_duration_s": [
+            25,
+            50
+          ],
+          "typical_xssr": 112,
+          "intensity_modifiers": [
+            "repeated_passage"
+          ],
+          "sector_proportion": 0.061,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": false,
+          "tactical_note": "Green light. Higher effort than first passage — attack or go with any attack at the top. This is the pre-final sorting. Commit to 105-108% FTP minimum. If a gap opens, drive it."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "The Valkenburg Verdict",
+      "description": "The final Cauberg passage and the run-in to Valkenburg. Highest intensity block of the entire race. Whoever attacks on the final Cauberg goes alone to the finish. The race winner is decided here.",
+      "km_start": 224,
+      "km_end": 254,
+      "duration_min": 40,
+      "race_proportion": 0.12,
+      "baseline_IF": 0.88,
+      "character": "Maximal anaerobic output on the final Cauberg followed by a fast technical descent and sprint or solo finish in Valkenburg. MPA is fully drawn down. No pacing permitted.",
+      "ds_message": "This is the moment. Final Cauberg — go second wheel into the base, launch at 200m to go, descend all-out, sprint for the line. No holding back.",
+      "summary_counts": {
+        "features_count": 2,
+        "gravel_sections_count": 0,
+        "cobble_sections_count": 0,
+        "climb_count": 2,
+        "technical_corner_count": 0,
+        "crosswind_count": 0
+      },
+      "features": [
+        {
+          "id": "S6_F1",
+          "name": "Cauberg — Final Passage",
+          "feature_type": "short_climb",
+          "surface": "paved",
+          "length_km": 1.1,
+          "km_in_race": 240,
+          "elevation_gain_m": 72,
+          "gradient_avg_pct": 6.5,
+          "gradient_max_pct": 11.0,
+          "climb_category": "Cat4",
+          "duration_range_min": [
+            3,
+            4
+          ],
+          "typical_IF": 1.10,
+          "peak_IF": 1.40,
+          "peak_surge_duration_s": [
+            30,
+            60
+          ],
+          "typical_xssr": 121,
+          "intensity_modifiers": [
+            "repeated_passage",
+            "race_decisive"
+          ],
+          "sector_proportion": 0.088,
+          "gap_to_next_min": [
+            8,
+            12
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "historical_significance": "The final Cauberg passage has been the finish line of Amstel Gold Race in multiple editions and remains the definitive race-deciding moment — Pogačar attacked here in 2024 and soloed to victory in Valkenburg.",
+          "tactical_note": "Empty the tank. All-out from the base. Race decisive. Position second wheel at the bottom and commit fully — 108-112% FTP with surges to 135-140% FTP on the steepest ramp. The winner attacks here."
+        },
+        {
+          "id": "S6_F2",
+          "name": "Valkenburg Finishing Straight",
+          "feature_type": "finishing_straight",
+          "surface": "paved",
+          "length_km": 0.3,
+          "km_in_race": 253,
+          "elevation_gain_m": 0,
+          "gradient_avg_pct": 0,
+          "gradient_max_pct": 2.0,
+          "duration_range_min": [
+            1,
+            2
+          ],
+          "typical_IF": 1.05,
+          "peak_IF": 1.45,
+          "peak_surge_duration_s": [
+            30,
+            90
+          ],
+          "typical_xssr": 110,
+          "intensity_modifiers": [
+            "race_decisive"
+          ],
+          "sector_proportion": 0.038,
+          "gap_to_next_min": [
+            0,
+            0
+          ],
+          "continuous_with_next": false,
+          "always_include": true,
+          "tactical_note": "Sprint or solo run. Whatever you have left — everything. No pacing. The finish line is the only thing that matters now."
+        }
+      ]
+    }
+  ]
+}
