@@ -15,6 +15,7 @@ import { validateSkeleton, validateSkeletonWithSummary } from "./validate-skelet
 import { SeededRng } from "./rng.js";
 import { scaleTimeline } from "./scale-timeline.js";
 import type { ScaledTimelineItem } from "./scale-timeline.js";
+import { getRaceConfig } from "../blueprints/registry.js";
 import { TOUR_OF_FLANDERS_CONFIG } from "../blueprints/tour-of-flanders-config.js";
 
 // ─── Test Fixtures ──────────────────────────────────────────────────────────
@@ -933,6 +934,22 @@ describe("Feature Budgeting (scaleTimeline with minGapMin)", () => {
         // This would mean back-to-back obstacles with no gap item between them
         // Should not happen — there should always be a gap item between obstacles
         expect(true).toBe(false); // fail: back-to-back obstacles detected
+      }
+    }
+  });
+});
+
+describe("Injected micro-event IDs", () => {
+  it("are unique for long workouts across seeds and difficulty levels", () => {
+    const config = getRaceConfig("paris-roubaix")!;
+    for (const overlay of [difficultyL2, difficultyL1, difficultyL3]) {
+      for (let seed = 1; seed <= 50; seed++) {
+        const skeleton = buildCourseSkeleton(config, overlay, 180, athlete, {
+          seed,
+          skipValidation: true,
+        });
+        const ids = skeleton.sectors.flatMap((s) => s.course_events.map((e) => e.event_id));
+        expect(new Set(ids).size).toBe(ids.length);
       }
     }
   });

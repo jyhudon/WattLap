@@ -423,6 +423,9 @@ function injectGapMicroEvents(
 
   const result: CourseEvent[] = [];
   let injectionCounter = 0;
+  // Never reset, so event IDs stay unique when several gaps in a sector draw
+  // the same library event.
+  let injectedInSector = 0;
 
   for (let i = 0; i < courseEvents.length; i++) {
     const ce = courseEvents[i]!;
@@ -473,8 +476,9 @@ function injectGapMicroEvents(
       const character = inferCharacterFromEventDef(eventDef);
 
       injectionCounter++;
+      injectedInSector++;
       result.push({
-        event_id: `injected_${sectorId}_${eventDef.id}_${injectionCounter}`,
+        event_id: `injected_${sectorId}_${eventDef.id}_${injectedInSector}`,
         event_type: eventType as "climb" | "cobbles" | "technical",
         terrain_event_id: eventDef.id,
         duration_range_s: [durationS, durationS],
