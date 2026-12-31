@@ -2,8 +2,9 @@
  * Race story: what is said, and when. See specs/COURSE_VIEW_SPEC.md section 7.
  */
 import type { RawRaceBlueprint } from "@wattlap/core";
-import type { RaceEventDef, ResolvedCourse } from "./resolve-features.js";
-import type { StoryBeat, StoryKind } from "./types.js";
+import type { RaceStory } from "./race-story.js";
+import type { ResolvedCourse } from "./resolve-features.js";
+import type { StoryBeat } from "./types.js";
 
 export const MIN_BEAT_GAP_S = 20;
 const MAX_DELAY_S = 20;
@@ -12,7 +13,19 @@ const RADIO_DELAY_S = 5;
 const HISTORY_MIN_LINK_S = 90;
 const FINISH_S = 30;
 
-const PRIORITY: StoryKind[] = ["finish", "feature_ahead", "race_action", "team_radio", "history"];
+/** Who goes first when two beats want the same moment */
+const ORDER = { finish: 0, feature_ahead: 1, race: [2, 4, 6], action: 3, team_radio: 2.5, history: 5 };
+/** No silence is longer than this while a race is on */
+export const MAX_SILENCE_S = 180;
+/** Room a message needs, so that a long one is never cut off on the radio */
+const airTime = ({ text }: StoryBeat) => Math.max(MIN_BEAT_GAP_S, Math.ceil(4 + text.length / 13));
+const RACE_CATEGORIES = new Set(["attack", "surge", "bridge", "chase", "sprint"]);
+
+interface Candidate extends StoryBeat {
+  order: number;
+  latestS: number;
+  say: (atS: number) => string;
+}
 
 /** Quotes a fixed power, which may not match the rider's level */
 const FIXED_POWER = /\d[\d,.]*\s*(W\b|watts?)|\d+%\+|\bFTP\b/i;
@@ -54,29 +67,22 @@ export function fitToRide(text: string, unridden: Set<string>, isOrder = true): 
 /** Said when the race file has nothing that fits */
 export const DEFAULT_LINES = { feature: "Coming up.", finish: "The line." };
 
-export const ACTION_LINES: Partial<Record<RaceEventDef["category"], string[]>> = {
-  attack: ["Attack! Go with it.", "They're going. Get on that wheel.", "Another attack. Close it now."],
-  surge: ["The pace lifts. Hold the wheel.", "Surge at the front. Stay with it."],
-  bridge: ["Gap in front. Bridge across now.", "Jump across before it closes."],
-  chase: ["The chase is on. Take your turn.", "Keep the break in sight."],
-  sprint: ["Sprint! Everything now.", "Out of the saddle. Sprint!"],
-};
-
 export function buildStory(
   course: ResolvedCourse,
   blueprint: RawRaceBlueprint | undefined,
   totalSeconds: number,
+  race?: RaceStory,
 ): StoryBeat[] {
   const unridden = unriddenWords(course);
-  const candidates: Array<StoryBeat & { latestS: number }> = [];
-  const add = (beat: StoryBeat, latestS = beat.atS + MAX_DELAY_S) => {
-    if (beat.text) candidates.push({ ...beat, latestS });
+  const candidates: Candidate[] = [];
+  const add = (order: number, beat: StoryBeat, latestS = beat.atS + MAX_DELAY_S) => {
+    if (beat.text) candidates.push({ ...beat, order, latestS, say: () => beat.text });
   };
 
   for (const sector of course.sectors) {
     const message = blueprint?.sectors.find((s) => s.id === sector.id)?.ds_message;
     if (message) {
-      add({ atS: sector.startS + RADIO_DELAY_S, kind: "team_radio", title: "Team radio", text: fitToRide(message, unridden) });
+      add(ORDER.team_radio, { atS: sector.startS + RADIO_DELAY_S, kind: "team_radio", title: "Team radio", text: fitToRide(message, unridden) });
     }
   }
 
@@ -90,11 +96,12 @@ export function buildStory(
     } else {
       const text = fitToRide(f.note ?? "", unridden) || DEFAULT_LINES.feature;
       add(
+        ORDER.feature_ahead,
         { atS: Math.max(previousEnd, f.startS - AHEAD_S), kind: "feature_ahead", title: f.name, text, featureId: f.id },
         Math.min(f.startS, f.startS - AHEAD_S + MAX_DELAY_S),
       );
       if (f.history && f.startS - previousEnd > HISTORY_MIN_LINK_S) {
-        add({
+        add(ORDER.history, {
           atS: Math.round((previousEnd + f.startS) / 2),
           kind: "history",
           title: f.name,
@@ -107,27 +114,44 @@ export function buildStory(
     previousEnd = f.endS;
   }
 
-  const used: Record<string, number> = {};
-  for (const { atS, event } of course.actions) {
-    const lines = ACTION_LINES[event.category];
-    if (!lines) continue;
-    const n = (used[event.category] = (used[event.category] ?? -1) + 1);
-    add({ atS, kind: "race_action", title: event.name, text: lines[n % lines.length]! }, atS + 5);
+  if (race) {
+    const beat = { kind: "race" as const, title: "Race situation", text: "" };
+    for (const slot of race.slots) candidates.push({ ...beat, ...slot, order: ORDER.race[slot.order]! });
+    for (const { atS, event } of course.actions) {
+      if (!RACE_CATEGORIES.has(event.category)) continue;
+      candidates.push({ ...beat, atS, latestS: atS + 5, order: ORDER.action, say: (s) => race.action(s, event.category) });
+    }
   }
 
-  add({ atS: Math.max(0, totalSeconds - FINISH_S), kind: "finish", title: "Finish", text: finishNote || DEFAULT_LINES.finish, featureId: finishId });
+  add(ORDER.finish, { atS: Math.max(0, totalSeconds - FINISH_S), kind: "finish", title: "Finish", text: finishNote || DEFAULT_LINES.finish, featureId: finishId });
+  if (race) add(ORDER.finish, { atS: totalSeconds - 1, kind: "finish", title: "Result", text: race.result });
 
-  // Place by priority. A losing beat moves a little later, or is dropped.
-  candidates.sort((a, b) => PRIORITY.indexOf(a.kind) - PRIORITY.indexOf(b.kind) || a.atS - b.atS);
-  const placed: StoryBeat[] = [];
-  for (const { latestS, ...beat } of candidates) {
+  // Place by order. A losing beat moves a little later, or is dropped.
+  candidates.sort((a, b) => a.order - b.order || a.atS - b.atS);
+  const placed: Candidate[] = [];
+  for (const beat of candidates) {
     let at = beat.atS;
     for (;;) {
-      const clash = placed.find((p) => Math.abs(p.atS - at) < MIN_BEAT_GAP_S);
+      const clash = placed.find((p) => (p.atS <= at ? at - p.atS < airTime(p) : p.atS - at < airTime(beat)));
       if (!clash) break;
-      at = clash.atS + MIN_BEAT_GAP_S;
+      at = clash.atS + airTime(clash);
     }
-    if (at === beat.atS || (at <= latestS && at < totalSeconds)) placed.push({ ...beat, atS: at });
+    if (at === beat.atS || (at <= beat.latestS && at < totalSeconds)) placed.push({ ...beat, atS: at });
   }
-  return placed.sort((a, b) => a.atS - b.atS);
+  placed.sort((a, b) => a.atS - b.atS);
+
+  // Fill the long silences with the state of the race
+  const story: Candidate[] = [];
+  let last = 0;
+  for (const beat of placed) {
+    const parts = race ? Math.ceil((beat.atS - last) / MAX_SILENCE_S) : 1;
+    for (let i = 1; i < parts; i++) {
+      const atS = Math.round(last + ((beat.atS - last) * i) / parts);
+      story.push({ atS, latestS: atS, order: 0, kind: "race", title: "Race situation", text: "", say: race!.filler });
+    }
+    story.push(beat);
+    last = beat.atS;
+  }
+  // Worded in riding order, so that messages do not repeat until they must
+  return story.map(({ atS, kind, title, featureId, say }) => ({ atS, kind, title, text: say(atS), ...(featureId && { featureId }) }));
 }

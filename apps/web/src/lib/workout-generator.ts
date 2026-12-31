@@ -13,16 +13,16 @@ import type {
   CourseSkeleton,
   RaceConfig,
   RaceRegistryEntry,
-  LoadBlueprintResult,
 } from "@wattlap/core";
 import {
   buildCourseSkeleton,
   optimizeWorkout,
   getRaceConfig,
+  getRawBlueprint,
   listRaces,
-  loadAndRegisterBlueprint,
 } from "@wattlap/core";
-import type { OptimizeWorkoutResult } from "@wattlap/core";
+import type { OptimizeWorkoutResult, RawRaceBlueprint } from "@wattlap/core";
+import { generateLapWorkout, planLaps, type LapPlan, type RaceCourse } from "@wattlap/course-files";
 
 // ─── Difficulty Overlay Configurations ──────────────────────────────────────
 // Per spec: DS targets are DS score values (τ = duration/8)
@@ -117,18 +117,6 @@ export function getAvailableRaces(): AvailableRace[] {
 /** @deprecated Use getAvailableRaces() — kept for backwards compat during migration */
 export const AVAILABLE_RACES: AvailableRace[] = getAvailableRaces();
 
-/**
- * Load a raw JSON blueprint into the registry.
- * Returns the race id on success, or throws with validation errors.
- */
-export function loadRaceFromJSON(json: unknown): string {
-  const result: LoadBlueprintResult = loadAndRegisterBlueprint(json);
-  if (!result.ok) {
-    throw new Error(`Blueprint validation failed:\n${result.errors.join("\n")}`);
-  }
-  return result.id;
-}
-
 // ─── Generate Workout ───────────────────────────────────────────────────────
 
 export interface GenerateWorkoutInput {
@@ -145,6 +133,15 @@ export interface GenerateWorkoutOutput {
   result: OptimizeWorkoutResult;
   athlete: FitnessSignature;
   skeleton: CourseSkeleton;
+  /** Race file behind the workout, with the laps written out for a short lap */
+  blueprint: RawRaceBlueprint | undefined;
+}
+
+/** Laps that fill the workout, when the race is a lap of under an hour */
+export function getLapPlan(raceId: string, durationMin: number): (LapPlan & { lapKm?: number }) | undefined {
+  const race = getRawBlueprint(raceId);
+  const plan = planLaps(race, durationMin);
+  return plan && { ...plan, lapKm: race?.total_distance_km };
 }
 
 /**
@@ -169,6 +166,14 @@ export function generateWorkout(input: GenerateWorkoutInput): GenerateWorkoutOut
   // Get difficulty overlay
   const difficulty = getDifficultyOverlay(input.difficulty);
 
+  // A short lap is ridden in full, again and again, instead of condensed
+  const blueprint = getRawBlueprint(input.raceId);
+  const plan = planLaps(blueprint, input.durationMin);
+  if (plan) {
+    const lapped = generateLapWorkout(blueprint as RaceCourse, plan, difficulty, athlete, Date.now());
+    return { result: lapped.result, athlete, skeleton: lapped.skeleton, blueprint: lapped.blueprint };
+  }
+
   // Stage 1: Build course skeleton (auto-detects RaceConfig vs RaceBlueprint)
   const skeleton = buildCourseSkeleton(
     raceConfig,
@@ -183,5 +188,5 @@ export function generateWorkout(input: GenerateWorkoutInput): GenerateWorkoutOut
     seed: Date.now(),
   });
 
-  return { result, athlete, skeleton };
+  return { result, athlete, skeleton, blueprint };
 }

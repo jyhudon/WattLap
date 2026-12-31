@@ -6,6 +6,8 @@
  */
 import { buildSamples } from "./build-course.js";
 import { buildStory } from "./build-story.js";
+import { planRace } from "./race-story.js";
+import { spokenName } from "./radio-lines.js";
 import { resolveFeatures } from "./resolve-features.js";
 import type { CourseModel, CourseModelInput } from "./types.js";
 
@@ -22,6 +24,7 @@ export function buildCourseModel(input: CourseModelInput): CourseModel {
     realRaceKm,
     input.systemWeightKg ?? DEFAULT_SYSTEM_WEIGHT_KG,
   );
+  const race = planRace(samples, course.features, athlete.CP, input.storySeed ?? 1, spokenName);
   return {
     raceName: blueprint?.race_name ?? input.raceName ?? "Race",
     totalSeconds: samples.length,
@@ -30,7 +33,7 @@ export function buildCourseModel(input: CourseModelInput): CourseModel {
     sectors: course.sectors,
     samples,
     features: course.features,
-    story: buildStory(course, blueprint, samples.length),
+    story: buildStory(course, blueprint, samples.length, race),
   };
 }
 
@@ -40,3 +43,6 @@ export { addMessagesToZwo } from "./zwo-messages.js";
 export { allRadioLines, radioLines, RADIO_CHECK } from "./radio-lines.js";
 export type { RadioLine, RadioVoice } from "./radio-lines.js";
 export type * from "./types.js";
+export { buildStory } from "./build-story.js";
+export { planRace } from "./race-story.js";
+export { spokenName } from "./radio-lines.js";

@@ -13,4 +13,6 @@ export interface CourseWorkout {
   athlete: FitnessSignature;
   blueprint?: RawRaceBlueprint;
   systemWeightKg?: number;
+  /** Picks the race story. New with every generated workout. */
+  storySeed?: number;
 }

@@ -3,7 +3,8 @@
  * The clips are made from allRadioLines() by tools/radio-voice.
  */
 import type { RawRaceBlueprint } from "@wattlap/core";
-import { ACTION_LINES, DEFAULT_LINES, fitToRide, splitSentences } from "./build-story.js";
+import { DEFAULT_LINES, fitToRide, splitSentences } from "./build-story.js";
+import { allRaceMessages } from "./race-story.js";
 import type { StoryBeat } from "./types.js";
 
 /** The team director gives the orders. The commentator tells the race history. */
@@ -41,7 +42,7 @@ export function radioLines(beat: StoryBeat): RadioLine[] {
 
 /** Every line that a ride on this race can say */
 export function allRadioLines(blueprint: RawRaceBlueprint): RadioLine[] {
-  const director = [RADIO_CHECK, ...OPENERS, ...Object.values(DEFAULT_LINES), ...Object.values(ACTION_LINES).flat().flatMap(splitSentences)];
+  const director = [RADIO_CHECK, ...OPENERS, ...Object.values(DEFAULT_LINES), ...allRaceMessages().flatMap(splitSentences)];
   const commentator: string[] = [];
   const none = new Set<string>();
   for (const sector of blueprint.sectors) {

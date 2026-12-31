@@ -28,7 +28,8 @@ for (const race of RACES) {
       start += Number(m[1]);
     }
     expect(read.every((r) => r.text.length <= 100)).toBe(true);
-    for (const beat of model.story) expect(read.some((r) => r.atS === beat.atS)).toBe(true);
+    // The result comes on the line, too late for a message
+    for (const beat of model.story.filter((b) => b.title !== "Result")) expect(read.some((r) => r.atS === beat.atS)).toBe(true);
   });
 }
 

@@ -10,7 +10,7 @@ import type {
 
 export type Surface = "tarmac" | "cobbles" | "gravel";
 export type FeatureKind = "climb" | "cobbles" | "gravel" | "crosswind" | "finish";
-export type StoryKind = "team_radio" | "feature_ahead" | "race_action" | "history" | "finish";
+export type StoryKind = "team_radio" | "feature_ahead" | "race" | "history" | "finish";
 
 export interface CourseModelInput {
   timeline: PowerTimeline;
@@ -21,6 +21,8 @@ export interface CourseModelInput {
   raceName?: string;
   /** Rider plus bike. Default 83 kg. */
   systemWeightKg?: number;
+  /** Picks the race story. The same seed and workout tell the same race. */
+  storySeed?: number;
 }
 
 export interface CourseSectorSpan {

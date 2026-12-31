@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import type { PowerTimeline, WorkoutDiagnostics, FitnessSignature, CourseSkeleton } from "@wattlap/core";
+import type { PowerTimeline, WorkoutDiagnostics, FitnessSignature, CourseSkeleton, RawRaceBlueprint } from "@wattlap/core";
 import {
   generateWorkout,
   type GenerateWorkoutInput,
@@ -24,6 +24,10 @@ export interface WorkoutState {
   skeleton: CourseSkeleton | null;
   /** Race this result was generated for */
   raceId: string | null;
+  /** Race file behind this result */
+  blueprint: RawRaceBlueprint | undefined;
+  /** Picks the race story of the course view */
+  storySeed: number;
   chartData: TransformedChartData | null;
   sectorTableData: SectorTableRow[] | null;
   raceStoryData: RaceStoryRow[] | null;
@@ -41,6 +45,8 @@ export function useWorkout() {
     athlete: null,
     skeleton: null,
     raceId: null,
+    blueprint: undefined,
+    storySeed: 0,
     chartData: null,
     sectorTableData: null,
     raceStoryData: null,
@@ -56,7 +62,7 @@ export function useWorkout() {
     // Use setTimeout to avoid blocking the UI during generation
     setTimeout(() => {
       try {
-        const { result, athlete, skeleton } = generateWorkout(input);
+        const { result, athlete, skeleton, blueprint } = generateWorkout(input);
 
         // Transform data for visualization
         const chartData = transformTimelineToChartData(
@@ -85,6 +91,8 @@ export function useWorkout() {
           athlete,
           skeleton,
           raceId: input.raceId,
+          blueprint,
+          storySeed: Date.now() % 2 ** 31,
           chartData,
           sectorTableData,
           raceStoryData,
@@ -111,6 +119,8 @@ export function useWorkout() {
       athlete: null,
       skeleton: null,
       raceId: null,
+      blueprint: undefined,
+      storySeed: 0,
       chartData: null,
       sectorTableData: null,
       raceStoryData: null,

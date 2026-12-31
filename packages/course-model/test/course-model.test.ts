@@ -88,7 +88,7 @@ describe("story", () => {
   });
 
   it("gives no order with a fixed power or a real distance", () => {
-    const orders = all.flatMap((c) => c.model.story).filter((b) => b.kind !== "history" && b.kind !== "race_action");
+    const orders = all.flatMap((c) => c.model.story).filter((b) => b.kind !== "history" && b.kind !== "race");
     expect(orders.filter((b) => /FTP|\d\s?W\b|\d\s?km\b|\d kilomet|\bkm \d/i.test(b.text)).map((b) => b.text)).toEqual([]);
   });
 

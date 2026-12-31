@@ -28,7 +28,9 @@ const escapeXml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function addMessagesToZwo(zwo: string, story: StoryBeat[]): string {
-  const messages = story.flatMap((beat) => {
+  const totalS = [...zwo.matchAll(/<SteadyState Duration="(\d+)"/g)].reduce((sum, m) => sum + Number(m[1]), 0);
+  // The result comes on the line, too late to read in the training app
+  const messages = story.filter((beat) => beat.atS + PART_SECONDS <= totalS).flatMap((beat) => {
     // Whole sentences only: stop before the first one that does not fit
     const parts: string[] = [];
     for (const sentence of `${beat.title}: ${beat.text}`.match(/[^.!?]+[.!?]*/g) ?? []) {

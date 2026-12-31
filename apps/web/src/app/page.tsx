@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { getRawBlueprint } from "@wattlap/core";
 import { Header } from "@/components/header";
 import { InputPanel } from "@/components/input-panel";
 import { PowerChart } from "@/components/power-chart";
@@ -13,10 +12,15 @@ import { ExportButtons } from "@/components/export-buttons";
 import { useAthleteProfile } from "@/hooks/use-athlete-profile";
 import { useWorkout } from "@/hooks/use-workout";
 import { useCourseViewSetting } from "@/hooks/use-course-view-setting";
+import { useSavedCourses } from "@/hooks/use-saved-courses";
+import { useZwiftSetup } from "@/modules/zwift-route/use-zwift-setup";
 import type { CourseWorkout } from "@/modules/course-view/types";
 
 // Optional module: its code is requested only when the switch is on
 const CourseView = dynamic(() => import("@/modules/course-view/course-view"), { ssr: false });
+
+// Opened when the rider picks a Zwift route they added
+const ZwiftRoutePage = dynamic(() => import("@/modules/zwift-route/zwift-route-page"), { ssr: false });
 
 const BIKE_WEIGHT_KG = 8;
 
@@ -42,29 +46,40 @@ export default function DashboardPage() {
   const [difficulty, setDifficulty] = useState<"L1" | "L2" | "L3">("L2");
   const [durationMin, setDurationMin] = useState(90);
 
+  // Set when the chosen course is a Zwift route
+  const chosen = useSavedCourses().find((c) => c.id === raceId)?.file;
+  const zwiftCourse = chosen?.type === "zwift_route" ? chosen.course : null;
+
   // Workout generation
   const workout = useWorkout();
 
   // Optional course view (reads the finished workout, never changes it)
   const [courseViewOn, setCourseViewOn] = useCourseViewSetting();
-  const { timeline, skeleton, athlete, raceId: riddenRaceId } = workout;
+  const { timeline, skeleton, athlete, raceId: riddenRaceId, blueprint, storySeed } = workout;
   const riderWeightKg = tier === "estimate" ? estimateInputs.bodyWeightKg : undefined;
   const courseWorkout = useMemo<CourseWorkout | null>(
     () =>
       courseViewOn && timeline && skeleton && athlete && riddenRaceId
         ? {
             raceId: riddenRaceId,
+            storySeed,
             timeline,
             skeleton,
             athlete,
-            blueprint: getRawBlueprint(riddenRaceId),
+            blueprint,
             systemWeightKg: riderWeightKg ? riderWeightKg + BIKE_WEIGHT_KG : undefined,
           }
         : null,
-    [courseViewOn, timeline, skeleton, athlete, riddenRaceId, riderWeightKg],
+    [courseViewOn, timeline, skeleton, athlete, riddenRaceId, blueprint, storySeed, riderWeightKg],
   );
 
+  const zwift = useZwiftSetup(zwiftCourse, riderWeightKg);
+
   const handleGenerate = () => {
+    if (zwiftCourse) {
+      zwift?.generate({ PP: profile.PP, HIE: profile.HIE * 1000, CP: profile.CP }, difficulty);
+      return;
+    }
     workout.generate({
       name: profile.name,
       PP: profile.PP,
@@ -111,6 +126,7 @@ export default function DashboardPage() {
           onDifficultyChange={setDifficulty}
           durationMin={durationMin}
           onDurationChange={setDurationMin}
+          zwift={zwift}
           raceId={raceId}
           onRaceChange={setRaceId}
           tier={tier}
@@ -123,6 +139,11 @@ export default function DashboardPage() {
         />
 
         {/* Main Content Area */}
+        {zwiftCourse ? (
+          <div className="flex-1 min-w-0">
+            {zwift && <ZwiftRoutePage key={raceId} course={zwiftCourse} request={zwift.request} />}
+          </div>
+        ) : (
         <div className="flex flex-1 flex-col gap-5 min-w-0">
           {/* Error display */}
           {workout.error && (
@@ -182,6 +203,7 @@ export default function DashboardPage() {
             </>
           )}
         </div>
+        )}
       </main>
     </div>
   );

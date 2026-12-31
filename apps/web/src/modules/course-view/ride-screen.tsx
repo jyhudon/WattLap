@@ -110,6 +110,8 @@ export function RideScreen({ workout, model, resumeFrom, onClose }: RideScreenPr
     setVoice(!voice);
   };
 
+  /** Short messages are shown whole */
+  const whole = showAll || (beat?.text.length ?? 0) <= 110;
   const sentences = beat?.text.match(/(?:[^.!?]|[.](?=\d))+[.!?]*/g) ?? [];
   const upNext = here.feature ?? here.next;
   const riding = state === "riding";
@@ -235,8 +237,8 @@ export function RideScreen({ workout, model, resumeFrom, onClose }: RideScreenPr
               {beat.kind === "history" ? `${beat.title}: race history` : beat.title}
             </span>
             <span className="block font-body text-[28px] leading-tight">
-              {(showAll ? sentences : sentences.slice(0, 2)).join("")}
-              {!showAll && sentences.length > 2 && <span className="opacity-60"> … more</span>}
+              {(whole ? sentences : sentences.slice(0, 2)).join("")}
+              {!whole && sentences.length > 2 && <span className="opacity-60"> … more</span>}
             </span>
           </>
         )}

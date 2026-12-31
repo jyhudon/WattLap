@@ -7,11 +7,13 @@ import { Slider } from "@/components/ui/slider";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Upload, Zap } from "lucide-react";
+import { Loader2, Trash2, Upload, Zap } from "lucide-react";
 import {
   DIFFICULTY_LEVELS,
   INPUT_RANGES,
@@ -19,8 +21,12 @@ import {
   RIDER_TYPES,
   FITNESS_LEVELS,
 } from "@/lib/constants";
-import { getAvailableRaces, loadRaceFromJSON } from "@/lib/workout-generator";
-import type { AvailableRace } from "@/lib/workout-generator";
+import { getAvailableRaces, getLapPlan } from "@/lib/workout-generator";
+import { parseCourseFile, type CourseFile } from "@wattlap/course-files";
+import { deleteCourse, saveCourse } from "@/lib/saved-courses";
+import { useSavedCourses } from "@/hooks/use-saved-courses";
+import { MAX_LAPS, type ZwiftSetup } from "@/modules/zwift-route/use-zwift-setup";
+import { ImportReview } from "@/modules/course-import/import-review";
 import type { AthleteProfile } from "@/hooks/use-athlete-profile";
 import type { InputTier, FTPInputs, EstimateInputs, DerivedSignature } from "@/lib/signature-derivation";
 
@@ -35,6 +41,8 @@ interface InputPanelProps {
   onDifficultyChange: (d: "L1" | "L2" | "L3") => void;
   durationMin: number;
   onDurationChange: (d: number) => void;
+  /** Settings of the chosen Zwift route, null for a race */
+  zwift: ZwiftSetup | null;
   raceId: string;
   onRaceChange: (id: string) => void;
   // Tier system
@@ -58,6 +66,7 @@ export function InputPanel({
   onDifficultyChange,
   durationMin,
   onDurationChange,
+  zwift,
   raceId,
   onRaceChange,
   tier,
@@ -68,34 +77,50 @@ export function InputPanel({
   onUpdateEstimateField,
   derivedSignature,
 }: InputPanelProps) {
-  const [availableRaces, setAvailableRaces] = React.useState<AvailableRace[]>(() => getAvailableRaces());
+  const savedCourses = useSavedCourses();
+  const availableRaces = getAvailableRaces();
+  const builtInRaces = availableRaces.filter((r) => !savedCourses.some((c) => c.id === r.id));
+  const savedRaces = savedCourses.filter((c) => c.file.type === "race");
+  const zwiftRoutes = savedCourses.filter((c) => c.file.type === "zwift_route");
+  const selectedCourse = savedCourses.find((c) => c.id === raceId);
+  const isZwiftRoute = selectedCourse?.file.type === "zwift_route";
+
   const [uploadError, setUploadError] = React.useState<string | null>(null);
+  const [reviewing, setReviewing] = React.useState<CourseFile | null>(null);
+  const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const selectedRace = availableRaces.find((r) => r.id === raceId);
+  const lapPlan = selectedRace && getLapPlan(raceId, durationMin);
   const durationRange = selectedRace?.durationRange ?? [60, 360];
 
-  const handleBlueprintUpload = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleCourseUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
     setUploadError(null);
+    try {
+      const parsed = parseCourseFile(await file.text());
+      if (parsed.ok) setReviewing(parsed.file);
+      else setUploadError(parsed.errors.join("\n"));
+    } catch {
+      setUploadError("This file could not be read.");
+    }
+    // Reset so the same file can be chosen again
+    input.value = "";
+  };
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const json = JSON.parse(reader.result as string);
-        const newId = loadRaceFromJSON(json);
-        setAvailableRaces(getAvailableRaces());
-        onRaceChange(newId);
-      } catch (err) {
-        setUploadError(err instanceof Error ? err.message : "Invalid blueprint JSON");
-      }
-    };
-    reader.readAsText(file);
+  const handleSave = (file: CourseFile) => {
+    onRaceChange(saveCourse(file));
+    setReviewing(null);
+  };
 
-    // Reset so the same file can be re-uploaded
-    e.target.value = "";
-  }, [onRaceChange]);
+  const handleDelete = () => {
+    if (!selectedCourse) return;
+    onRaceChange("tour-of-flanders");
+    deleteCourse(selectedCourse.id);
+    setDeletingId(null);
+  };
 
   return (
     <aside className="flex w-full flex-col gap-5 lg:w-80 lg:min-w-[320px]">
@@ -211,50 +236,84 @@ export function InputPanel({
         {/* Race Selection */}
         <div className="mb-4">
           <Label className="font-body text-xs uppercase tracking-[0.1em] text-[#C5BCA1] mb-1.5 block">
-            Race
+            Course
           </Label>
-          <div className="flex gap-2">
-            <Select value={raceId} onValueChange={onRaceChange}>
-              <SelectTrigger className="h-9 bg-background border-border font-body text-sm text-foreground flex-1">
-                <SelectValue placeholder="Select race" />
-              </SelectTrigger>
-              <SelectContent className="bg-card border-border">
-                {availableRaces.map((race) => (
-                  <SelectItem
-                    key={race.id}
-                    value={race.id}
-                    className="font-body text-sm"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span>{race.name}</span>
-                      <span className="text-[10px] opacity-80">
-                        {race.raceType}
-                      </span>
-                    </div>
-                  </SelectItem>
+          <Select value={raceId} onValueChange={onRaceChange}>
+            <SelectTrigger className="h-9 bg-background border-border font-body text-sm text-foreground w-full">
+              <SelectValue placeholder="Select race" />
+            </SelectTrigger>
+            <SelectContent className="bg-card border-border">
+              <SelectGroup>
+                {builtInRaces.map((race) => (
+                  <CourseItem key={race.id} id={race.id} name={race.name} detail={race.raceType} />
                 ))}
-              </SelectContent>
-            </Select>
+              </SelectGroup>
+              {savedRaces.length > 0 && (
+                <SelectGroup>
+                  <SelectLabel>My races</SelectLabel>
+                  {savedRaces.map((c) => (
+                    <CourseItem key={c.id} id={c.id} name={c.file.name} />
+                  ))}
+                </SelectGroup>
+              )}
+              {zwiftRoutes.length > 0 && (
+                <SelectGroup>
+                  <SelectLabel>My Zwift routes</SelectLabel>
+                  {zwiftRoutes.map((c) => (
+                    <CourseItem key={c.id} id={c.id} name={c.file.name} />
+                  ))}
+                </SelectGroup>
+              )}
+            </SelectContent>
+          </Select>
+          <div className="mt-2 flex gap-2">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-2.5 rounded border border-border bg-background text-muted-foreground hover:text-foreground hover:border-[#C5BCA1] transition-colors"
-              title="Load Blueprint JSON"
+              className="flex h-9 items-center justify-center gap-2 rounded border border-border bg-background px-3 font-body text-sm text-foreground hover:border-[#C5BCA1] transition-colors flex-1"
             >
-              <Upload className="h-4 w-4" />
+              <Upload aria-hidden className="h-4 w-4" />
+              Add a course
             </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json"
-              onChange={handleBlueprintUpload}
-              className="hidden"
-            />
+            {selectedCourse && (
+              <button
+                type="button"
+                onClick={() => setDeletingId(selectedCourse.id)}
+                aria-label="Delete this course"
+                className="flex h-9 items-center justify-center gap-2 rounded border border-border bg-background px-3 font-body text-sm text-foreground hover:border-[#C5BCA1] transition-colors"
+              >
+                <Trash2 aria-hidden className="h-4 w-4" />
+                Delete
+              </button>
+            )}
           </div>
+          <p className="mt-1.5 font-body text-xs text-muted-foreground">
+            Add a race or Zwift route file made by the Route architect skill.
+          </p>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json"
+            onChange={handleCourseUpload}
+            className="hidden"
+          />
           {uploadError && (
-            <p className="font-body text-[10px] text-destructive-text mt-1.5">
+            <p role="alert" className="font-body text-xs whitespace-pre-line text-destructive-text mt-1.5">
               {uploadError}
             </p>
+          )}
+          {selectedCourse && deletingId === selectedCourse.id && (
+            <div className="mt-2 rounded border border-border bg-background p-2.5 font-body text-xs text-foreground">
+              Delete {selectedCourse.file.name} from this computer?
+              <div className="mt-2 flex gap-4">
+                <button type="button" onClick={handleDelete} className="font-semibold text-destructive-text hover:underline">
+                  Delete
+                </button>
+                <button type="button" onClick={() => setDeletingId(null)} className="text-muted-foreground hover:underline">
+                  Keep
+                </button>
+              </div>
+            </div>
           )}
         </div>
 
@@ -285,14 +344,55 @@ export function InputPanel({
           </div>
         </div>
 
-        {/* Duration */}
-        <div className="mb-1">
+        {/* Laps and weight decide how long a Zwift route takes */}
+        {zwift && (
+          <div className="mb-4 grid grid-cols-2 gap-3">
+            {zwift.isLap && (
+              <div>
+                <Label htmlFor="laps" className="font-body text-xs uppercase tracking-[0.1em] text-[#C5BCA1] mb-1.5 block">
+                  Laps
+                </Label>
+                <Select value={String(zwift.laps)} onValueChange={(v) => zwift.setLaps(Number(v))}>
+                  <SelectTrigger id="laps" className="h-9 w-full bg-background border-border font-body text-sm text-foreground">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-card border-border">
+                    {Array.from({ length: MAX_LAPS }, (_, i) => (
+                      <SelectItem key={i} value={String(i + 1)} className="font-body text-sm">
+                        {i + 1}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            <div>
+              <Label htmlFor="zwift-weight" className="font-body text-xs uppercase tracking-[0.1em] text-[#C5BCA1] mb-1.5 block">
+                Weight <span className="text-[10px]">(kg)</span>
+              </Label>
+              <Input
+                id="zwift-weight"
+                inputMode="decimal"
+                value={zwift.weight}
+                aria-invalid={!zwift.weightOk}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => zwift.setWeight(e.currentTarget.value)}
+                className="font-mono h-9 bg-background border-border text-sm tabular-nums text-foreground"
+              />
+            </div>
+            {!zwift.weightOk && (
+              <p className="col-span-2 font-body text-xs text-destructive-text">Enter a weight between 30 and 200 kg.</p>
+            )}
+          </div>
+        )}
+
+        {/* Duration: a Zwift route is ridden whole, so its length decides */}
+        <div className={`mb-1 ${isZwiftRoute ? "opacity-50" : ""}`}>
           <div className="flex items-center justify-between mb-2">
             <Label className="font-body text-xs uppercase tracking-[0.1em] text-[#C5BCA1]">
               Duration
             </Label>
-            <span className="font-mono text-sm font-medium text-foreground tabular-nums">
-              {durationMin} min
+            <span className={isZwiftRoute ? "font-body text-sm text-foreground" : "font-mono text-sm font-medium text-foreground tabular-nums"}>
+              {isZwiftRoute ? "Set by the route" : `${durationMin} min`}
             </span>
           </div>
           <Slider
@@ -301,16 +401,25 @@ export function InputPanel({
             min={durationRange[0]}
             max={durationRange[1]}
             step={5}
+            disabled={isZwiftRoute}
             className="w-full"
           />
-          <div className="flex justify-between mt-1">
-            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-              {durationRange[0]}min
-            </span>
-            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-              {durationRange[1]}min
-            </span>
-          </div>
+          {!isZwiftRoute && (
+            <div className="flex justify-between mt-1">
+              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                {durationRange[0]}min
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                {durationRange[1]}min
+              </span>
+            </div>
+          )}
+          {lapPlan && (
+            <p className="mt-2 font-body text-xs text-muted-foreground">
+              {lapPlan.laps === 1 ? "1 lap" : `${lapPlan.laps} laps`}
+              {lapPlan.lapKm ? ` of ${lapPlan.lapKm.toFixed(1)} km` : ""}, with every climb and sector of the lap.
+            </p>
+          )}
         </div>
       </div>
 
@@ -318,7 +427,7 @@ export function InputPanel({
       <div className="animate-fade-in-up" style={{ animationDelay: "100ms" }}>
         <button
           onClick={onGenerate}
-          disabled={!isValid || isGenerating}
+          disabled={!isValid || isGenerating || (isZwiftRoute && !zwift?.weightOk)}
           className="ghost-btn w-full justify-center h-11"
         >
           {isGenerating ? (
@@ -334,7 +443,22 @@ export function InputPanel({
           )}
         </button>
       </div>
+
+      {reviewing && (
+        <ImportReview file={reviewing} onSave={handleSave} onCancel={() => setReviewing(null)} />
+      )}
     </aside>
+  );
+}
+
+function CourseItem({ id, name, detail }: { id: string; name: string; detail?: string }) {
+  return (
+    <SelectItem value={id} className="font-body text-sm">
+      <div className="flex items-center gap-2">
+        <span>{name}</span>
+        {detail && <span className="text-[10px] opacity-80">{detail}</span>}
+      </div>
+    </SelectItem>
   );
 }
 
