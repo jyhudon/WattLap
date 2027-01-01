@@ -3,6 +3,8 @@
  */
 import type { RawRaceBlueprint } from "@wattlap/core";
 import type { RaceStory } from "./race-story.js";
+import { SHOUT_BEFORE_END_S, type HardEffort } from "./hard-efforts.js";
+import { NOTE_VARIANTS } from "./note-variants.js";
 import type { ResolvedCourse } from "./resolve-features.js";
 import type { StoryBeat } from "./types.js";
 
@@ -17,6 +19,9 @@ const FINISH_S = 30;
 const ORDER = { finish: 0, feature_ahead: 1, race: [2, 4, 6], action: 3, team_radio: 2.5, history: 5 };
 /** No silence is longer than this while a race is on */
 export const MAX_SILENCE_S = 180;
+const SHOUT_S = 6;
+/** A race message is worded after it is placed, so this is a typical length */
+const RACE_TALK_S = 6;
 /** Room a message needs, so that a long one is never cut off on the radio */
 const airTime = ({ text }: StoryBeat) => Math.max(MIN_BEAT_GAP_S, Math.ceil(4 + text.length / 13));
 const RACE_CATEGORIES = new Set(["attack", "surge", "bridge", "chase", "sprint"]);
@@ -67,13 +72,29 @@ export function fitToRide(text: string, unridden: Set<string>, isOrder = true): 
 /** Said when the race file has nothing that fits */
 export const DEFAULT_LINES = { feature: "Coming up.", finish: "The line." };
 
+/**
+ * One way to say a note: the race file's own words, or another version.
+ * It depends on the seed alone, so the race itself stays the same.
+ */
+export function wordNote(name: string, note: string, seed: number): string {
+  const ways = [note, ...(NOTE_VARIANTS[name] ?? [])];
+  let mix = seed >>> 0;
+  for (const c of name) mix = Math.imul(mix ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  mix = (mix ^ (mix >>> 15)) >>> 0;
+  return ways[mix % ways.length]!;
+}
+
 export function buildStory(
   course: ResolvedCourse,
   blueprint: RawRaceBlueprint | undefined,
   totalSeconds: number,
   race?: RaceStory,
+  storySeed = 1,
+  efforts: HardEffort[] = [],
 ): StoryBeat[] {
   const unridden = unriddenWords(course);
+  const fit = (name: string, note: string) =>
+    fitToRide(wordNote(name, note, storySeed), unridden) || fitToRide(note, unridden);
   const candidates: Candidate[] = [];
   const add = (order: number, beat: StoryBeat, latestS = beat.atS + MAX_DELAY_S) => {
     if (beat.text) candidates.push({ ...beat, order, latestS, say: () => beat.text });
@@ -82,7 +103,7 @@ export function buildStory(
   for (const sector of course.sectors) {
     const message = blueprint?.sectors.find((s) => s.id === sector.id)?.ds_message;
     if (message) {
-      add(ORDER.team_radio, { atS: sector.startS + RADIO_DELAY_S, kind: "team_radio", title: "Team radio", text: fitToRide(message, unridden) });
+      add(ORDER.team_radio, { atS: sector.startS + RADIO_DELAY_S, kind: "team_radio", title: "Team radio", text: fit(sector.name, message) });
     }
   }
 
@@ -91,10 +112,10 @@ export function buildStory(
   let finishId: string | undefined;
   for (const f of course.features) {
     if (f.kind === "finish") {
-      finishNote = fitToRide(f.note ?? "", unridden);
+      finishNote = fit(f.name, f.note ?? "");
       finishId = f.id;
     } else {
-      const text = fitToRide(f.note ?? "", unridden) || DEFAULT_LINES.feature;
+      const text = fit(f.name, f.note ?? "") || DEFAULT_LINES.feature;
       add(
         ORDER.feature_ahead,
         { atS: Math.max(previousEnd, f.startS - AHEAD_S), kind: "feature_ahead", title: f.name, text, featureId: f.id },
@@ -126,6 +147,13 @@ export function buildStory(
   add(ORDER.finish, { atS: Math.max(0, totalSeconds - FINISH_S), kind: "finish", title: "Finish", text: finishNote || DEFAULT_LINES.finish, featureId: finishId });
   if (race) add(ORDER.finish, { atS: totalSeconds - 1, kind: "finish", title: "Result", text: race.result });
 
+  /** A message that would still be talking when a shout comes waits until after it */
+  const afterShout = (at: number, { text }: StoryBeat): number => {
+    const talkS = text ? 2 + text.length / 13 : RACE_TALK_S;
+    const e = efforts.find(({ endS }) => at < endS - SHOUT_BEFORE_END_S + SHOUT_S && at + talkS > endS - SHOUT_BEFORE_END_S);
+    return e ? e.endS - SHOUT_BEFORE_END_S + SHOUT_S : at;
+  };
+
   // Place by order. A losing beat moves a little later, or is dropped.
   candidates.sort((a, b) => a.order - b.order || a.atS - b.atS);
   const placed: Candidate[] = [];
@@ -133,8 +161,10 @@ export function buildStory(
     let at = beat.atS;
     for (;;) {
       const clash = placed.find((p) => (p.atS <= at ? at - p.atS < airTime(p) : p.atS - at < airTime(beat)));
-      if (!clash) break;
-      at = clash.atS + airTime(clash);
+      const next = clash ? clash.atS + airTime(clash) : afterShout(at, beat);
+      // A message that can't wait is said anyway, and the shout cuts it off
+      if (next === at || (!clash && next > beat.latestS)) break;
+      at = next;
     }
     if (at === beat.atS || (at <= beat.latestS && at < totalSeconds)) placed.push({ ...beat, atS: at });
   }
@@ -146,7 +176,9 @@ export function buildStory(
   for (const beat of placed) {
     const parts = race ? Math.ceil((beat.atS - last) / MAX_SILENCE_S) : 1;
     for (let i = 1; i < parts; i++) {
-      const atS = Math.round(last + ((beat.atS - last) * i) / parts);
+      const wanted = Math.round(last + ((beat.atS - last) * i) / parts);
+      const later = afterShout(wanted, { atS: wanted, kind: "race", title: "", text: "" });
+      const atS = beat.atS - later >= MIN_BEAT_GAP_S ? later : wanted;
       story.push({ atS, latestS: atS, order: 0, kind: "race", title: "Race situation", text: "", say: race!.filler });
     }
     story.push(beat);

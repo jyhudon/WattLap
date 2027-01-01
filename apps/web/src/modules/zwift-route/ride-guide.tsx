@@ -42,8 +42,11 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
   const [floating, setFloating] = useState<Window>();
   const close = useRef(onClose);
   close.current = onClose;
+  const ending = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
+    // In development React runs this effect, cleans up and runs it again. Keep the shared window open then.
+    clearTimeout(ending.current);
     const voice = (radio.current = new TeamRadio());
     const beeps = (tones.current = new Tones());
     if (!source) beeps.on = false;
@@ -101,7 +104,7 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
     return () => {
       closed = true;
       clearInterval(timer);
-      source?.stop();
+      ending.current = setTimeout(() => source?.stop());
       document.removeEventListener("visibilitychange", keepAwake);
       void lock?.release();
       voice.close();

@@ -13,6 +13,7 @@
     "@wattlap/core": "*",
     "@wattlap/course-files": "*",
     "@wattlap/course-model": "*",
+    "@wattlap/trainer": "*",
     "@wattlap/xert-adapter": "*",
     "@wattlap/zwift-routes": "*",
     "class-variance-authority": "^0.7.1",

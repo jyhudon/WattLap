@@ -6,6 +6,7 @@
  */
 import { buildSamples } from "./build-course.js";
 import { buildStory } from "./build-story.js";
+import { hardEfforts } from "./hard-efforts.js";
 import { planRace } from "./race-story.js";
 import { spokenName } from "./radio-lines.js";
 import { resolveFeatures } from "./resolve-features.js";
@@ -33,7 +34,7 @@ export function buildCourseModel(input: CourseModelInput): CourseModel {
     sectors: course.sectors,
     samples,
     features: course.features,
-    story: buildStory(course, blueprint, samples.length, race),
+    story: buildStory(course, blueprint, samples.length, race, input.storySeed, hardEfforts(samples, athlete.CP)),
   };
 }
 
@@ -42,6 +43,9 @@ export type { ClockSnapshot } from "./companion-clock.js";
 export { addMessagesToZwo } from "./zwo-messages.js";
 export { allRadioLines, radioLines, RADIO_CHECK } from "./radio-lines.js";
 export type { RadioLine, RadioVoice } from "./radio-lines.js";
+export { hardEfforts, SHOUT_BEFORE_END_S } from "./hard-efforts.js";
+export type { HardEffort } from "./hard-efforts.js";
+export { ShoutDeck, SHOUTS } from "./shouts.js";
 export type * from "./types.js";
 export { buildStory } from "./build-story.js";
 export { planRace } from "./race-story.js";

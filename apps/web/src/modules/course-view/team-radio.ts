@@ -1,11 +1,21 @@
 /** Speaks story beats over the team radio. */
-import { RADIO_CHECK, radioLines, type RadioLine, type StoryBeat } from "@wattlap/course-model";
+import { RADIO_CHECK, radioLines, ShoutDeck, type RadioLine, type StoryBeat } from "@wattlap/course-model";
 import clips from "./radio-clips.json";
 import { transmit, type Transmission } from "./radio-sound";
 
 const files: Record<RadioLine["voice"], Record<string, string>> = clips;
 
+export interface EffortEnding {
+  secondsLeft: number;
+  /** Average planned watts of the effort divided by threshold, 1.25 for 125% */
+  intensity: number;
+  /** 1 for the first hard effort of the ride */
+  effortNumber: number;
+  featureName?: string;
+}
+
 export class TeamRadio {
+  private shouts = new ShoutDeck();
   private ctx = new AudioContext();
   private loaded = new Map<string, Promise<AudioBuffer>>();
   private playing?: Transmission;
@@ -19,6 +29,12 @@ export class TeamRadio {
 
   say(beat: StoryBeat): Promise<void> {
     return this.send(radioLines(beat));
+  }
+
+  /** A shout for the last seconds of a hard effort. It cuts off what is being said. */
+  effortEnding({ secondsLeft, intensity }: EffortEnding): Promise<void> {
+    if (secondsLeft < 4) return Promise.resolve();
+    return this.send([{ voice: "director", text: this.shouts.next(intensity) }]);
   }
 
   check(): Promise<void> {

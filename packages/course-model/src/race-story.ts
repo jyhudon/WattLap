@@ -67,33 +67,64 @@ const GAPS: Array<[number, string]> = [
 
 /** Sentences that need a value. Every combination has its own recording. */
 const withGap = {
-  up: (g: string) => `The gap is ${g} and growing.`,
-  down: (g: string) => `The gap is down to ${g}.`,
-  hold: (g: string) => `The gap is ${g}.`,
-  lead: (g: string) => `You have ${g}.`,
+  up: [(g: string) => `The gap is ${g} and growing.`, (g: string) => `They have ${g} now, and it's going up.`],
+  down: [(g: string) => `The gap is down to ${g}.`, (g: string) => `They have only ${g} left.`],
+  hold: [(g: string) => `The gap is ${g}.`, (g: string) => `I have ${g} on the clock.`],
+  lead: [(g: string) => `You have ${g}.`, (g: string) => `They are ${g} behind you.`],
 };
 const withRival = {
-  attack: (r: string) => `${r} attacks!`,
-  dropped: (r: string) => `${r} is dropped.`,
-  flat: (r: string) => `${r} has a flat tyre.`,
-  strong: (r: string) => `${r} looks strong today.`,
-  tired: (r: string) => `${r} is suffering.`,
-  hiding: (r: string) => `${r} is hiding at the back.`,
-  away: (r: string) => `${r} has slipped away.`,
-  pace: (r: string) => `${r} is lifting the pace.`,
-  sprinter: (r: string) => `${r} is fast in a sprint.`,
+  attack: [(r: string) => `${r} attacks!`, (r: string) => `${r} goes! ${r} goes!`],
+  dropped: [(r: string) => `${r} is dropped.`, (r: string) => `${r} is gone. Out the back.`],
+  flat: [(r: string) => `${r} has a flat tyre.`, (r: string) => `${r} has a puncture.`],
+  strong: [(r: string) => `${r} looks strong today.`, (r: string) => `${r} isn't even breathing hard.`],
+  tired: [(r: string) => `${r} is suffering.`, (r: string) => `${r} is in trouble.`],
+  hiding: [(r: string) => `${r} is hiding at the back.`, (r: string) => `${r} hasn't done one pull all day.`],
+  away: [(r: string) => `${r} has slipped away.`, (r: string) => `${r} got away.`],
+  pace: [(r: string) => `${r} is lifting the pace.`, (r: string) => `${r} is on the front, and it hurts.`],
+  sprinter: [(r: string) => `${r} is fast in a sprint.`, (r: string) => `${r} will wait for the sprint.`],
 };
 const withNumber = {
-  clear: (n: string) => `${n} riders have gone clear.`,
-  left: (n: string) => `${n} of you left in front.`,
+  clear: [(n: string) => `${n} riders have gone clear.`, (n: string) => `${n} riders up the road.`],
+  left: [(n: string) => `${n} of you left in front.`, (n: string) => `Only ${n} in this group now.`],
 };
 
 /** Each entry is one message, or the end of one */
-const LINES = {
-  early: ["Everybody wants to be in the break today.", "Long way to go. Stay near the front.", "The bunch is nervous. Stay out of trouble."],
-  letGo: ["Let them go.", "No big names in there. Let them go.", "That suits us. Let them work."],
-  up: ["Nobody panics.", "That's fine for now.", "Save your legs."],
-  down: ["It's coming back.", "They're getting tired up there.", "The bunch is working well."],
+export const LINES = {
+  early: [
+    "Everybody wants to be in the break today.",
+    "Long way to go. Stay near the front.",
+    "The bunch is nervous. Stay out of trouble.",
+    "Quiet start. Enjoy it.",
+    "Everybody is fresh, so everybody is nervous. Stay calm.",
+    "No hurry. This race is long.",
+    "Find a good wheel and stay there.",
+  ],
+  letGo: [
+    "Let them go.",
+    "No big names in there. Let them go.",
+    "That suits us. Let them work.",
+    "Fine. We don't chase that.",
+    "Good luck to them. Stay where you are.",
+    "Too early for us. Let them go.",
+  ],
+  up: [
+    "Nobody panics.",
+    "That's fine for now.",
+    "Save your legs.",
+    "It's okay. They will pay for it later.",
+    "Let them dream a little.",
+    "We're not worried.",
+    "Stay calm. It's a long way.",
+  ],
+  down: [
+    "It's coming back.",
+    "They're getting tired up there.",
+    "The bunch is working well.",
+    "You see? Patience.",
+    "They're cooked up there.",
+    "Little by little.",
+    "Good. Right where we want them.",
+  ],
   breakColour: [
     "The bunch is riding steady. Enjoy it while it lasts.",
     "Crash at the back of the bunch. You're fine, keep riding.",
@@ -103,48 +134,232 @@ const LINES = {
     "Somebody is testing their legs. Not us, not yet.",
     "Drink something while it's quiet.",
     "Stay near the front. That's all I ask.",
+    "All quiet here. Eat something.",
+    "It's windy up front. Stay hidden.",
+    "Somebody just lost a bottle. Keep your eyes open.",
+    "The break is starting to argue. Good for us.",
+    "You look good on the bike. Keep it like that.",
+    "Two teams are working now. We don't have to.",
+    "Relax the shoulders. Breathe.",
+    "I'm in the car behind you. All good here.",
   ],
-  planCatch: ["That's where we bring them back."],
-  planAttack: ["That's where we go."],
-  planClose: ["That's where we close it."],
-  planFollow: ["That's where they will attack."],
-  nextHard: ["The next hard one."],
-  listen: ["Listen.", "Okay, here's the plan."],
-  catchNow: ["Full gas now. Bring them back.", "We see them. Close it down."],
-  caught: ["That's it, the break is caught. Now the race starts.", "We have them. All back together."],
-  caughtButOne: ["The break is caught. All but one.", "We have them, but one rider is still out there."],
-  held: ["Good. You're still there.", "Good work. You're on the right wheel.", "That hurt them more than you."],
-  follow: ["Get on that wheel.", "Go with it.", "Don't let that one go."],
-  noWait: ["We don't wait.", "Keep riding."],
-  watch: ["Watch that one.", "Stay on that wheel."],
-  tiredTail: ["Remember that.", "Now you know who to attack."],
-  attackNow: ["This is it. Go, go, go!", "Go now! Give it everything."],
-  clear: ["You're clear! Nobody on your wheel.", "You've got them! You're alone in front."],
-  lead: ["Don't look back.", "Keep the pressure on.", "They're not working together behind.", "Stay smooth, stay low."],
-  closeNow: ["Close that gap now.", "This is the moment. Get across."],
-  across: ["You're across! Well done.", "You're there. Take a breath."],
-  lastCaught: ["That's the last one caught. Now it's between you.", "You have the last one. Now it's between you."],
-  behind: ["We can close that.", "Stay calm and keep riding.", "Don't panic. The road is long enough."],
-  push: ["Push here. They have to hurt too.", "Again. Make them chase."],
-  surge: ["The pace lifts. Hold the wheel.", "Surge at the front. Stay with it.", "Here comes another one. Stay with it.", "They're pushing again. Hold on."],
-  hold: ["Hold the wheel.", "Stay with it.", "Hold on."],
-  bunchAttack: ["Attack! Go with it.", "They're going. Get on that wheel.", "Another attack. Close it now."],
-  sprint: ["Sprint! Everything now.", "Out of the saddle. Sprint!"],
-  groupColour: ["Everyone is looking at each other now.", "Nobody wants to pull. Be ready.", "Stay awake. It can go any moment."],
-  resultSolo: ["You win! All alone. What a ride!"],
-  resultWin: ["Yes! You win the sprint! What a ride!"],
-  resultPodium: ["Second! So close. What a ride.", "Third! You're on the podium. Well done."],
+  planCatch: [
+    "That's where we bring them back.",
+    "That's where the break is finished.",
+    "We catch them there.",
+  ],
+  planAttack: [
+    "That's where we go.",
+    "That's our moment. You go there.",
+    "You attack there. Be ready.",
+  ],
+  planClose: [
+    "That's where we close it.",
+    "That's where you get across.",
+    "You close the gap there.",
+  ],
+  planFollow: [
+    "That's where they will attack.",
+    "Somebody will go there. Go with them.",
+    "They will try something there. Be ready.",
+  ],
+  nextHard: [
+    "The next hard one.",
+    "The next big effort.",
+  ],
+  listen: [
+    "Listen.",
+    "Okay, here's the plan.",
+    "Listen to me.",
+    "Okay, get ready.",
+    "Good, now pay attention.",
+  ],
+  catchNow: [
+    "Full gas now. Bring them back.",
+    "We see them. Close it down.",
+    "There they are! Go and get them!",
+    "Come on, close it! Close it now!",
+    "Now we ride! Bring it back!",
+  ],
+  caught: [
+    "That's it, the break is caught. Now the race starts.",
+    "We have them. All back together.",
+    "Got them! Now it starts for real.",
+    "All together again. Good job, that was hard.",
+    "That's the break done. Beautiful work.",
+  ],
+  caughtButOne: [
+    "The break is caught. All but one.",
+    "We have them, but one rider is still out there.",
+    "We have them. But one of them is still fighting out there.",
+    "Almost. One rider is still in front.",
+  ],
+  held: [
+    "Good. You're still there.",
+    "Good work. You're on the right wheel.",
+    "That hurt them more than you.",
+    "Beautiful. You made it.",
+    "Yes! Nicely done. Now breathe.",
+    "Good, good. Shake the legs out.",
+    "That was hard, and you're still there. Bravo.",
+    "Perfect. Recover now.",
+  ],
+  follow: [
+    "Get on that wheel.",
+    "Go with it.",
+    "Don't let that one go.",
+    "Go, go! Don't lose it!",
+    "On the wheel! Now!",
+    "Jump on it!",
+    "Answer that! Go!",
+  ],
+  noWait: [
+    "We don't wait.",
+    "Keep riding.",
+    "Bad luck. We ride on.",
+    "That's racing. Keep going.",
+  ],
+  watch: [
+    "Watch that one.",
+    "Stay on that wheel.",
+    "Keep an eye on that.",
+    "Don't let that one out of your sight.",
+    "That's the one to follow.",
+    "Careful there.",
+  ],
+  tiredTail: [
+    "Remember that.",
+    "Now you know who to attack.",
+    "Good to know.",
+    "Keep that in your head.",
+    "We can use that.",
+  ],
+  attackNow: [
+    "This is it. Go, go, go!",
+    "Go now! Give it everything.",
+    "Attack! Attack! Don't look back!",
+    "Here! Now! Go!",
+    "That's the moment! Go, go!",
+  ],
+  clear: [
+    "You're clear! Nobody on your wheel.",
+    "You've got them! You're alone in front.",
+    "There it is, the gap! Keep going!",
+    "They can't follow! You're gone!",
+  ],
+  lead: [
+    "Don't look back.",
+    "Keep the pressure on.",
+    "They're not working together behind.",
+    "Stay smooth, stay low.",
+    "Keep it smooth. You're flying.",
+    "Believe it. Just keep riding.",
+    "They're looking at each other back there. Ride!",
+    "Every second counts now.",
+  ],
+  closeNow: [
+    "Close that gap now.",
+    "This is the moment. Get across.",
+    "Now! Get up there!",
+    "Go and close it! Now!",
+  ],
+  across: [
+    "You're across! Well done.",
+    "You're there. Take a breath.",
+    "You did it! You're on the wheel. Breathe.",
+    "That's it, you made it! What a ride across.",
+  ],
+  lastCaught: [
+    "That's the last one caught. Now it's between you.",
+    "You have the last one. Now it's between you.",
+    "Nobody in front of you now! Let's go.",
+    "Got the last one! Now we race for the win.",
+  ],
+  behind: [
+    "We can close that.",
+    "Stay calm and keep riding.",
+    "Don't panic. The road is long enough.",
+    "It's not over. Keep turning.",
+    "Nobody gives up here.",
+    "You're riding well. It will come.",
+    "Eyes on the road ahead. We get there.",
+  ],
+  push: [
+    "Push here. They have to hurt too.",
+    "Again. Make them chase.",
+    "Keep pressing! Don't let them breathe.",
+    "More! They're hurting behind.",
+    "Turn the screw. Again!",
+  ],
+  surge: [
+    "The pace lifts. Hold the wheel.",
+    "Surge at the front. Stay with it.",
+    "Here comes another one. Stay with it.",
+    "They're pushing again. Hold on.",
+    "Acceleration! Stay on it.",
+    "Up it goes again. You're okay, hold on.",
+    "They're testing you. Show them nothing.",
+    "Pace is going up! Don't drift back.",
+  ],
+  hold: [
+    "Hold the wheel.",
+    "Stay with it.",
+    "Hold on.",
+    "Stay right there.",
+    "Don't let it open.",
+    "Glue yourself to that wheel.",
+  ],
+  bunchAttack: [
+    "Attack! Go with it.",
+    "They're going. Get on that wheel.",
+    "Another attack. Close it now.",
+    "Move on the left! Go with it!",
+    "There they go! Jump!",
+    "Attack at the front! Don't miss it!",
+  ],
+  sprint: [
+    "Sprint! Everything now.",
+    "Out of the saddle. Sprint!",
+    "Sprint! Sprint! Go!",
+    "Open it up! Full sprint!",
+    "Jump! Now! All of it!",
+  ],
+  groupColour: [
+    "Everyone is looking at each other now.",
+    "Nobody wants to pull. Be ready.",
+    "Stay awake. It can go any moment.",
+    "Lots of looking around now. Stay sharp.",
+    "It's a poker game now.",
+    "Everybody is tired. Everybody is pretending not to be.",
+    "Keep your hands near the shifters. Something will happen.",
+  ],
+  resultSolo: [
+    "You win! All alone. What a ride!",
+    "You won! You won! All alone, I don't believe it!",
+    "Arms in the air! All alone! That's your race!",
+  ],
+  resultWin: [
+    "Yes! You win the sprint! What a ride!",
+    "You got it! You got it on the line! Incredible!",
+    "First! You're first! What a sprint!",
+  ],
+  resultPodium: [
+    "Second! So close. What a ride.",
+    "Third! You're on the podium. Well done.",
+    "Second! By nothing! I'm so proud of you.",
+    "Third place! A podium here, that's huge. Bravo!",
+  ],
 };
 
 /** Every message the race can say, for the recordings */
 export function allRaceMessages(): string[] {
   return [
     ...Object.values(LINES).flat(),
-    ...[withGap.up, withGap.down, withGap.hold].flatMap((say) => GAPS.map(([, g]) => say(g))),
-    ...GAPS.filter(([s]) => s <= MAX_LEAD_S).map(([, g]) => withGap.lead(g)),
-    ...Object.values(withRival).flatMap((say) => RIVALS.map(say)),
-    ...BREAK_SIZES.map((n) => withNumber.clear(NUMBERS[n]!)),
-    ...GROUP_SIZES.map((n) => withNumber.left(NUMBERS[n]!)),
+    ...[...withGap.up, ...withGap.down, ...withGap.hold].flatMap((say) => GAPS.map(([, g]) => say(g))),
+    ...GAPS.filter(([s]) => s <= MAX_LEAD_S).flatMap(([, g]) => withGap.lead.map((say) => say(g))),
+    ...Object.values(withRival).flat().flatMap((say) => RIVALS.map(say)),
+    ...BREAK_SIZES.flatMap((n) => withNumber.clear.map((say) => say(NUMBERS[n]!))),
+    ...GROUP_SIZES.flatMap((n) => withNumber.left.map((say) => say(NUMBERS[n]!))),
   ];
 }
 
@@ -271,6 +486,9 @@ export function planRace(
     return deck.pop()!;
   };
 
+  /** One of the ways to say a sentence with a value */
+  const word = (ways: Array<(value: string) => string>, value: string): string => pick(ways)(value);
+
   const nameOf = (e: Effort): string => {
     const f = features.find((x) => x.kind !== "finish" && x.startS <= e.startS + 5 && x.endS > e.startS + 5);
     return f ? spokenName(f.name) : draw("nextHard");
@@ -282,7 +500,7 @@ export function planRace(
     if (!rival) return draw("groupColour");
     if (moods.length === 0) moods = shuffle(["strong", "tired", "hiding"]);
     const kind = moods.pop()!;
-    return `${withRival[kind](rival)} ${kind === "tired" ? draw("tiredTail") : draw("watch")}`;
+    return `${word(withRival[kind], rival)} ${kind === "tired" ? draw("tiredTail") : draw("watch")}`;
   };
 
   let told = 0;
@@ -297,18 +515,18 @@ export function planRace(
         return draw("early");
       case "break":
         if (!numbers) return draw("breakColour");
-        return growing ? `${withGap.up(gap)} ${draw("up")}` : `${withGap.down(gap)} ${draw("down")}`;
+        return growing ? `${word(withGap.up, gap)} ${draw("up")}` : `${word(withGap.down, gap)} ${draw("down")}`;
       case "survivor":
-        return numbers ? `${withGap.hold(gap)} ${draw("behind")}` : rivalLine(s);
+        return numbers ? `${word(withGap.hold, gap)} ${draw("behind")}` : rivalLine(s);
       case "behind":
-        return numbers ? `${withGap.hold(gap)} ${draw("behind")}` : rivalLine(s);
+        return numbers ? `${word(withGap.hold, gap)} ${draw("behind")}` : rivalLine(s);
       case "away":
-        return `${withGap.lead(gap)} ${draw("lead")}`;
+        return `${word(withGap.lead, gap)} ${draw("lead")}`;
       case "group":
-        if (total - s < 240 && present(s).includes(main)) return `${withRival.sprinter(main)} ${draw("watch")}`;
+        if (total - s < 240 && present(s).includes(main)) return `${word(withRival.sprinter, main)} ${draw("watch")}`;
         if (numbers && sizeAt(s) !== sizeTold) {
           sizeTold = sizeAt(s);
-          return `${withNumber.left(NUMBERS[sizeTold]!)} ${draw("groupColour")}`;
+          return `${word(withNumber.left, NUMBERS[sizeTold]!)} ${draw("groupColour")}`;
         }
         return rivalLine(s);
     }
@@ -321,16 +539,16 @@ export function planRace(
     const attack = category === "attack";
     if (phase === "bunch" || phase === "break") return draw(attack ? "bunchAttack" : "surge");
     const rival = pick(present(s));
-    if (!attack) return rival && random() < 0.6 ? `${withRival.pace(rival)} ${draw("hold")}` : draw("surge");
-    return rival ? `${withRival.attack(rival)} ${draw("follow")}` : draw("surge");
+    if (!attack) return rival && random() < 0.6 ? `${word(withRival.pace, rival)} ${draw("hold")}` : draw("surge");
+    return rival ? `${word(withRival.attack, rival)} ${draw("follow")}` : draw("surge");
   };
 
   const slots: RaceLineSlot[] = [];
   const at = (atS: number, wait: number, order: number, say: (s: number) => string) =>
     slots.push({ atS: Math.round(atS), latestS: Math.round(atS + wait), order, say });
 
-  at(goS, 90, 1, () => `${withNumber.clear(NUMBERS[breakSize]!)} ${draw("letGo")}`);
-  at(peakS, 90, 2, (s) => `${withGap.hold(gapWords(stateAt(s).gapS))} ${draw("up")}`);
+  at(goS, 90, 1, () => `${word(withNumber.clear, NUMBERS[breakSize]!)} ${draw("letGo")}`);
+  at(peakS, 90, 2, (s) => `${word(withGap.hold, gapWords(stateAt(s).gapS))} ${draw("up")}`);
   // Keep the break alive between the notes about the course
   for (let s = goS + NEWS_S; s < caughtIn.startS - 200; s += NEWS_S) {
     if (Math.abs(s - peakS) > 120) at(s, 110, 2, (t) => filler(t));
@@ -343,16 +561,16 @@ export function planRace(
 
   for (const e of groupEfforts) {
     at(e.startS + 1, 8, 1, (s) => action(s, "attack"));
-    if (e.endS === dropS && dropS < total - 60) at(e.endS + 5, 45, 1, () => `${withRival.dropped(second)} ${draw("held")}`);
+    if (e.endS === dropS && dropS < total - 60) at(e.endS + 5, 45, 1, () => `${word(withRival.dropped, second)} ${draw("held")}`);
     else at(e.endS + 5, 45, 2, (s) => (stateAt(s).phase === "away" ? draw("lead") : draw("held")));
   }
-  if (flatS > dropS + 60 && flatS < total - 180) at(flatS, 60, 2, () => `${withRival.flat(third)} ${draw("noWait")}`);
+  if (flatS > dropS + 60 && flatS < total - 180) at(flatS, 60, 2, () => `${word(withRival.flat, third)} ${draw("noWait")}`);
 
   if (decisive) {
-    if (ending === "chase") at(slipS, 60, 0, (s) => `${withRival.away(main)} ${withGap.hold(gapWords(stateAt(s).gapS))}`);
+    if (ending === "chase") at(slipS, 60, 0, (s) => `${word(withRival.away, main)} ${word(withGap.hold, gapWords(stateAt(s).gapS))}`);
     plan(decisive, ending === "solo" ? "planAttack" : ending === "sprint" ? "planFollow" : "planClose");
     at(decisive.startS + 1, 12, 0, () =>
-      ending === "solo" ? draw("attackNow") : ending === "sprint" ? `${withRival.attack(main)} ${draw("follow")}` : draw("closeNow"),
+      ending === "solo" ? draw("attackNow") : ending === "sprint" ? `${word(withRival.attack, main)} ${draw("follow")}` : draw("closeNow"),
     );
     at(decisive.endS + 5, 50, 0, () =>
       ending === "solo" ? draw("clear") : ending === "chase" ? draw("across") : ending === "survivor" ? draw("lastCaught") : draw("held"),

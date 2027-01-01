@@ -14,7 +14,6 @@ p = argparse.ArgumentParser()
 p.add_argument("lines")
 p.add_argument("--model", required=True)
 p.add_argument("--voices", required=True)
-p.add_argument("--director", default="bm_george")
 p.add_argument("--commentator", default="bf_emma")
 p.add_argument("--all", action="store_true", help="record again what already has a clip, for example after a voice change")
 p.add_argument("--out", type=pathlib.Path, default=OUT)
@@ -57,7 +56,7 @@ def said(name, voice):
         sounds = re.sub(american, british, sounds)
     return sounds
 
-g2p = {v: en.G2P(trf=False, british=v[0] == "b", fallback=espeak.EspeakFallback(british=v[0] == "b")) for v in (a.director, a.commentator)}
+g2p = {v: en.G2P(trf=False, british=v[0] == "b", fallback=espeak.EspeakFallback(british=v[0] == "b")) for v in (a.commentator,)}
 kokoro = Kokoro(a.model, a.voices)
 
 def one_word(phonemes, voice, speed):
@@ -93,9 +92,9 @@ def record(text, voice):
     audio = audio * (PEAK_RMS / np.sqrt(np.mean(loud**2)))
     return np.clip(audio, -1, 1), rate, phonemes
 
-lines = {(x["voice"], x["text"]) for race in json.load(open(a.lines)).values() for x in race}
+lines = {(x["voice"], x["text"]) for race in json.load(open(a.lines)).values() for x in race if x["voice"] == "commentator"}
 a.out.mkdir(parents=True, exist_ok=True)
-manifest = {"director": {}, "commentator": {}}
+manifest = {"director": json.loads(a.manifest.read_text())["director"], "commentator": {}}
 for role, text in sorted(lines):
     voice = getattr(a, role)
     clip = hashlib.sha1(f"{role}:{text}".encode()).hexdigest()[:10]

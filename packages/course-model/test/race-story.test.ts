@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildCourseModel } from "../src/index.js";
-import { findEfforts, gapWords, planRace, type RaceStory } from "../src/race-story.js";
+import { findEfforts, gapWords, LINES, planRace, type RaceStory } from "../src/race-story.js";
 import { spokenName } from "../src/radio-lines.js";
 import { ATHLETES, LEVELS, makeWorkout, RACES } from "./helpers.js";
 
@@ -46,7 +46,7 @@ describe("race story", () => {
     expect(breaking(({ race, efforts }) =>
       [race.catch, race.decisive].every((e) => !e || efforts.some((x) => x.startS === e.startS && x.endS === e.endS)),
     )).toEqual([]);
-    const now = /^(Full gas now|We see them|This is it|Go now|Close that gap now|This is the moment)/;
+    const now = new RegExp(`^(${[...LINES.catchNow, ...LINES.attackNow, ...LINES.closeNow].map((l) => l.replace(/[.?!]/g, "\\$&")).join("|")})`);
     expect(breaking(({ model, efforts }) =>
       model.story.filter((b) => b.kind === "race" && now.test(b.text)).every((b) => efforts.some((e) => b.atS >= e.startS && b.atS <= e.startS + 15)),
     )).toEqual([]);
@@ -55,10 +55,10 @@ describe("race story", () => {
   it("only gives a gap that is true at that second", () => {
     expect(breaking(({ model, race }) =>
       model.story.filter((b) => b.kind === "race").every((b) => {
-        const gap = /(?:The gap is|You have) (?:down to )?(.+?)(?: and growing)?\./.exec(b.text)?.[1];
+        const gap = /(?:The gap is|You have|They have|I have|They are) (?!to )(?:down to |only )?(.+?)(?: and growing| now, and it's going up| left| on the clock| behind you)?\./.exec(b.text)?.[1];
         const { phase, gapS } = race.stateAt(b.atS);
         if (!gap || gap === "the last one") return true;
-        return phase !== "bunch" && phase !== "group" && gap === gapWords(gapS) && /You have/.test(b.text) === (phase === "away");
+        return phase !== "bunch" && phase !== "group" && gap === gapWords(gapS) && /You have|They are .* behind you/.test(b.text) === (phase === "away");
       }),
     )).toEqual([]);
   });
@@ -67,7 +67,7 @@ describe("race story", () => {
     expect(breaking(({ model }) => {
       const lines = model.story.filter((b) => b.kind === "race").map((b) => b.text);
       return lines.every((text, i) => {
-        const gone = /(The [\w ]+?) (?:is dropped|has a flat tyre)\./.exec(text)?.[1];
+        const gone = /(The [\w ]+?) (?:is dropped|is gone|has a flat tyre|has a puncture)\./.exec(text)?.[1];
         return !gone || !lines.slice(i + 1).some((t) => t.includes(gone));
       });
     })).toEqual([]);

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Maximize2, Pause, Play } from "lucide-react";
+import { Bike, Maximize2, Pause, Play } from "lucide-react";
 import type { ClockSnapshot, CourseModel } from "@wattlap/course-model";
+import type { RideSnapshot } from "@wattlap/trainer";
 import { formatTime } from "@/lib/format";
+import { PlayerScreen } from "@/modules/player/player-screen";
+import { clearPlayerRide, loadPlayerRide, type SavedPlayerRide } from "@/modules/player/storage";
 import { modelFor } from "./build";
 import { CourseCanvas } from "./course-canvas";
 import { positionAt } from "./position";
@@ -17,13 +20,25 @@ interface OpenRide {
   resumeFrom?: ClockSnapshot;
 }
 
+interface OpenPlayer {
+  workout: CourseWorkout;
+  model: CourseModel;
+  resumeFrom?: RideSnapshot;
+}
+
 /** Entry point of the optional course view. Loaded only when switched on. */
 export default function CourseView({ workout }: { workout: CourseWorkout | null }) {
   const model = useMemo(() => (workout ? modelFor(workout) : null), [workout]);
   const [saved, setSaved] = useState<SavedRide | null>(null);
   const [ride, setRide] = useState<OpenRide | null>(null);
 
-  useEffect(() => setSaved(loadRide()), []);
+  const [savedPlayer, setSavedPlayer] = useState<SavedPlayerRide | null>(null);
+  const [player, setPlayer] = useState<OpenPlayer | null>(null);
+
+  useEffect(() => {
+    setSaved(loadRide());
+    setSavedPlayer(loadPlayerRide());
+  }, []);
 
   const close = () => {
     setRide(null);
@@ -32,6 +47,30 @@ export default function CourseView({ workout }: { workout: CourseWorkout | null 
 
   return (
     <>
+      {savedPlayer && !player && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-card p-4">
+          <p className="font-body text-sm">Your last trainer ride is kept here: {formatTime(savedPlayer.ride.ridden.length)} ridden.</p>
+          <div className="flex gap-3">
+            <button
+              className="ghost-btn"
+              onClick={() =>
+                setPlayer({ workout: savedPlayer.workout, model: modelFor(savedPlayer.workout), resumeFrom: savedPlayer.ride })
+              }
+            >
+              Open
+            </button>
+            <button
+              className="ghost-btn"
+              onClick={() => {
+                clearPlayerRide();
+                setSavedPlayer(null);
+              }}
+            >
+              Discard
+            </button>
+          </div>
+        </div>
+      )}
       {saved && !ride && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-card p-4">
           <p className="font-body text-sm">You have a ride in progress.</p>
@@ -55,16 +94,36 @@ export default function CourseView({ workout }: { workout: CourseWorkout | null 
         </div>
       )}
       {workout && model && (
-        <CoursePreview workout={workout} model={model} onRide={() => setRide({ workout, model })} />
+        <CoursePreview workout={workout} model={model} onRide={() => setRide({ workout, model })} onPlay={() => setPlayer({ workout, model })} />
       )}
       {ride && <RideScreen {...ride} onClose={close} />}
+      {player && (
+        <PlayerScreen
+          {...player}
+          replacesRide={savedPlayer !== null}
+          onClose={() => {
+            setPlayer(null);
+            // After the closing screen has saved its last seconds
+            setTimeout(() => setSavedPlayer(loadPlayerRide()));
+          }}
+        />
+      )}
     </>
   );
 }
 
 const SPEEDS = [1, 10, 60];
 
-function CoursePreview({ workout, model, onRide }: { workout: CourseWorkout; model: CourseModel; onRide: () => void }) {
+interface CoursePreviewProps {
+  workout: CourseWorkout;
+  model: CourseModel;
+  /** Follow a ride done in another app */
+  onRide: () => void;
+  /** Ride on the trainer, here */
+  onPlay: () => void;
+}
+
+function CoursePreview({ workout, model, onRide, onPlay }: CoursePreviewProps) {
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(60);
@@ -104,10 +163,16 @@ function CoursePreview({ workout, model, onRide }: { workout: CourseWorkout; mod
             {model.realRaceKm > 0 && ` from the real ${model.realRaceKm.toFixed(0)} km`}
           </p>
         </div>
-        <button className="ghost-btn" onClick={onRide}>
-          <Maximize2 className="h-3.5 w-3.5" />
-          Ride this course
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button className="ghost-btn !bg-[#C5BCA1] !text-[#352D27]" onClick={onPlay}>
+            <Bike className="h-3.5 w-3.5" />
+            Ride on my trainer
+          </button>
+          <button className="ghost-btn" onClick={onRide}>
+            <Maximize2 className="h-3.5 w-3.5" />
+            Follow another app
+          </button>
+        </div>
       </div>
 
       <div className="relative h-56">

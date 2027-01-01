@@ -4,7 +4,9 @@
  */
 import type { RawRaceBlueprint } from "@wattlap/core";
 import { DEFAULT_LINES, fitToRide, splitSentences } from "./build-story.js";
+import { NOTE_VARIANTS } from "./note-variants.js";
 import { allRaceMessages } from "./race-story.js";
+import { SHOUTS } from "./shouts.js";
 import type { StoryBeat } from "./types.js";
 
 /** The team director gives the orders. The commentator tells the race history. */
@@ -16,7 +18,10 @@ export interface RadioLine {
 }
 
 export const RADIO_CHECK = "Radio check. I hear you loud and clear.";
-const OPENERS = ["Okay guys, listen up.", "Okay guys.", "Guys, team car here."];
+const OPENERS = [
+  "Okay guys, listen up.", "Okay guys.", "Guys, team car here.", "Hello, hello, you hear me?", "Right, listen.",
+  "It's me again.", "Okay, a few words from the car.", "Guys, one thing.",
+];
 
 const ORDINALS: Record<string, string> = { "1st": "first", "2nd": "second", "3rd": "third" };
 
@@ -42,14 +47,16 @@ export function radioLines(beat: StoryBeat): RadioLine[] {
 
 /** Every line that a ride on this race can say */
 export function allRadioLines(blueprint: RawRaceBlueprint): RadioLine[] {
-  const director = [RADIO_CHECK, ...OPENERS, ...Object.values(DEFAULT_LINES), ...allRaceMessages().flatMap(splitSentences)];
+  const director = [RADIO_CHECK, ...OPENERS, ...Object.values(DEFAULT_LINES), ...SHOUTS, ...allRaceMessages().flatMap(splitSentences)];
   const commentator: string[] = [];
   const none = new Set<string>();
+  const ways = (name: string, note = "") =>
+    [note, ...(NOTE_VARIANTS[name] ?? [])].flatMap((way) => splitSentences(fitToRide(way, none)));
   for (const sector of blueprint.sectors) {
-    director.push(...splitSentences(fitToRide(sector.ds_message ?? "", none)));
+    director.push(...ways(sector.name, sector.ds_message));
     for (const f of sector.features ?? []) {
       if (f.feature_type === "neutral_start") continue;
-      director.push(spokenName(f.name), ...splitSentences(fitToRide(f.tactical_note ?? "", none)));
+      director.push(spokenName(f.name), ...ways(f.name, f.tactical_note));
       if (f.historical_significance) {
         commentator.push(spokenName(f.name), ...splitSentences(fitToRide(f.historical_significance, none, false)));
       }
