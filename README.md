@@ -60,4 +60,6 @@ npm install
 npm run dev
 ```
 
+`npm run dev` first builds the packages that the app needs, then starts it.
+
 Open [http://localhost:3000](http://localhost:3000), enter your fitness signature, select a race and difficulty, and generate.
