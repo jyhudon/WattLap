@@ -50,7 +50,7 @@ export interface RaceStory {
 }
 
 const NEWS_S = 270;
-const RIVALS = [
+export const RIVALS = [
   "The Dutchman", "The big Belgian", "The Italian", "The Dane", "The Norwegian", "The Frenchman", "The Spaniard", "The Australian",
 ];
 const NUMBERS: Record<number, string> = {

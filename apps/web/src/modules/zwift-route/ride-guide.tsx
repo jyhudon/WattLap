@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PictureInPicture2, Volume2, VolumeX, X } from "lucide-react";
 import type { FitnessSignature } from "@wattlap/core";
-import { RouteRide, type Reading, type RideView, type RouteWorkout } from "@wattlap/zwift-routes";
+import { RouteRadio, RouteRide, type RaceNow, type RadioMessage, type Reading, type RideView, type RouteWorkout } from "@wattlap/zwift-routes";
 import { getZoneColor } from "@/lib/constants";
 import { TeamRadio } from "../course-view/team-radio";
+import { EffortCountdown, RaceLineView, ReserveTank } from "./race-situation";
 import { RouteCanvas } from "./route-canvas";
+import { heardBefore, rememberHeard } from "./heard";
 import { rideLog, saveRideLog, startLog } from "./ride-log";
 import { Tones } from "./tones";
 import type { ZwiftWindow } from "./zwift-window";
@@ -24,8 +26,6 @@ interface RideGuideProps {
 
 const DEMO_SPEED = 20;
 const BLIND_WARNING_S = 20;
-const VIEW_BEHIND_KM = 0.5;
-const VIEW_KM = 5;
 
 const distance = (km: number) => (km < 1 ? `${Math.max(0, Math.round(km * 20) * 50)} m` : `${km.toFixed(1)} km`);
 
@@ -33,7 +33,10 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
   const root = useRef<HTMLDivElement>(null);
   const ride = useRef<RouteRide>(null);
   ride.current ??= new RouteRide(workout, athlete);
+  const director = useRef<RouteRadio>(null);
   const radio = useRef<TeamRadio>(null);
+  const [message, setMessage] = useState<RadioMessage>();
+  const [race, setRace] = useState<RaceNow>();
   const tones = useRef<Tones>(null);
   const [view, setView] = useState<RideView>();
   const [status, setStatus] = useState<{ text: string; bad?: boolean }>({ text: "Looking for Zwift's numbers" });
@@ -48,6 +51,7 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
     // In development React runs this effect, cleans up and runs it again. Keep the shared window open then.
     clearTimeout(ending.current);
     const voice = (radio.current = new TeamRadio());
+    director.current ??= new RouteRadio(workout, athlete, { recorded: (text) => radio.current!.knows(text), heard: heardBefore() });
     const beeps = (tones.current = new Tones());
     if (!source) beeps.on = false;
     const started = performance.now();
@@ -58,7 +62,14 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
       rideLog.push({ t: Math.round((performance.now() - started) / 100) / 10, ...reading, km: next && +next.km.toFixed(3), target: next?.target, reserve: next && +next.reserve.toFixed(2) });
       if (!next) return setStatus({ text: "Looking for your distance in the Zwift window" });
       setView(next);
-      if (next.now.beat && soundOn.current) void voice.say(next.now.beat);
+      // The demo rides faster than anyone can talk
+      const said = director.current!.take(next, seconds);
+      setRace(director.current!.situation);
+      if (said) {
+        setMessage(said);
+        rideLog.at(-1)!.radio = said.text;
+        if (soundOn.current) void voice.sayLines(said.sentences);
+      }
       if (next.now.change) beeps.change(next.now.change === "up");
       else if (next.now.soon) beeps.soon();
       setStatus(
@@ -107,16 +118,17 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
       ending.current = setTimeout(() => source?.stop());
       document.removeEventListener("visibilitychange", keepAwake);
       void lock?.release();
+      rememberHeard(director.current!.used);
       voice.close();
       beeps.close();
     };
-  }, [source, workout]);
+  }, [source, workout, athlete]);
 
   useEffect(() => () => floating?.close(), [floating]);
 
   const float = async () => {
     if (floating || typeof documentPictureInPicture === "undefined") return;
-    const pip = await documentPictureInPicture.requestWindow({ width: 380, height: 330 });
+    const pip = await documentPictureInPicture.requestWindow({ width: 400, height: 500 });
     document.querySelectorAll('style, link[rel="stylesheet"]').forEach((e) => pip.document.head.append(e.cloneNode(true)));
     pip.document.documentElement.className = document.documentElement.className;
     pip.document.body.className = document.body.className;
@@ -133,7 +145,6 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
   };
 
   const target = <Target view={view} cp={athlete.CP} />;
-  const from = Math.max(0, Math.min((view?.km ?? 0) - VIEW_BEHIND_KM, workout.km - VIEW_KM));
 
   return (
     <div
@@ -164,29 +175,8 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
         </div>
       </div>
 
-      <div className="shrink-0 rounded border border-border bg-card">
-        {floating ? <p className="p-6 text-center font-body text-lg">The target is in the small window over Zwift.</p> : target}
-      </div>
-      {floating && createPortal(target, floating.document.body)}
-
-      <div className="min-h-[72px] shrink-0 rounded border-l-8 border-[#C5BCA1] bg-card px-5 py-3">
-        {view?.beat && (
-          <>
-            <p className="font-heading text-sm font-bold uppercase tracking-[0.1em] text-[#C5BCA1]">{view.beat.title}</p>
-            <p className="font-body text-xl">{view.beat.text}</p>
-          </>
-        )}
-      </div>
-
-      <div className="min-h-[170px] flex-1 overflow-hidden rounded border border-border bg-black/20">
-        <RouteCanvas workout={workout} cp={athlete.CP} fromKm={from} toKm={Math.min(workout.km, from + VIEW_KM)} riderKm={view?.km} labelSize={16} />
-      </div>
-      <div className="h-16 shrink-0 overflow-hidden rounded border border-border">
-        <RouteCanvas workout={workout} cp={athlete.CP} riderKm={view?.km} labelSize={1} />
-      </div>
-
       <div className="flex flex-wrap items-center gap-3 font-body">
-        <span className="font-mono tabular-nums">
+        <span className="mr-2 font-mono text-xl font-bold tabular-nums">
           {(view?.km ?? 0).toFixed(2)} of {workout.km.toFixed(1)} km
         </span>
         <button className="ghost-btn" disabled={!view} onClick={() => setView(ride.current!.shift(-0.1))}>
@@ -201,6 +191,41 @@ export function RideGuide({ workout, athlete, source, onClose }: RideGuideProps)
         <button className="ghost-btn ml-auto" onClick={saveRideLog}>
           Save the ride log
         </button>
+      </div>
+      <div className="h-16 shrink-0 overflow-hidden rounded border border-border">
+        <RouteCanvas workout={workout} cp={athlete.CP} riderKm={view?.km} labelSize={1} />
+      </div>
+
+      <div className="grid shrink-0 divide-y divide-border rounded border border-border bg-card lg:grid-cols-[1.2fr_1fr_1fr] lg:divide-x lg:divide-y-0">
+        <div>{floating ? <p className="p-6 text-center font-body text-lg">The target is in the small window over Zwift.</p> : target}</div>
+        <ReserveTank reserve={view?.reserve ?? 1} cp={athlete.CP} />
+        <EffortCountdown effort={view?.effort} target={view?.target ?? 0} cp={athlete.CP} waiting={!view} />
+      </div>
+      {floating &&
+        createPortal(
+          <>
+            {target}
+            {view && race && (
+              <>
+                <RaceLineView race={race} small />
+                <ReserveTank reserve={view.reserve} cp={athlete.CP} small />
+              </>
+            )}
+          </>,
+          floating.document.body,
+        )}
+
+      <div className="min-h-[72px] shrink-0 rounded border-l-8 border-[#C5BCA1] bg-card px-5 py-3">
+        {message && (
+          <>
+            <p className="font-heading text-sm font-bold uppercase tracking-[0.1em] text-[#C5BCA1]">{message.title}</p>
+            <p className="font-body text-xl">{message.text}</p>
+          </>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col justify-center rounded border border-border bg-card">
+        {view && race ? <RaceLineView race={race} /> : <p className="px-6 py-4 font-body text-lg">The race starts when WattLap can read your distance.</p>}
       </div>
     </div>
   );

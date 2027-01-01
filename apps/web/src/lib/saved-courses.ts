@@ -10,6 +10,7 @@ import {
   type RaceCourse,
   type ZwiftCourse,
 } from "@wattlap/course-files";
+import { deleteClips, saveClips } from "./course-clips";
 import { forgetZwiftWorkout } from "@/modules/zwift-route/use-zwift-setup";
 
 const KEY_PREFIX = "wattlap_course:";
@@ -94,8 +95,16 @@ export function prepareForSaving(file: CourseFile): { file: CourseFile; replaces
 const idOf = (file: CourseFile): string =>
   file.type === "race" ? slug(file.name) : `zwift:${file.course.id}`;
 
+/** The file without its radio recordings, which are stored on their own */
+function withoutClips(file: CourseFile): CourseFile {
+  const { clips: _, ...radio } = file.course.radio ?? {};
+  return { ...file, course: { ...file.course, radio } } as CourseFile;
+}
+
 /** Saves a prepared course and returns its id. Throws a message for the rider. */
-export function saveCourse(file: CourseFile): string {
+export function saveCourse(given: CourseFile): string {
+  const clips = given.course.radio?.clips;
+  const file = withoutClips(given);
   let id = idOf(file);
   if (file.type === "race") {
     if (getRaceEntry(id)?.builtIn) throw new Error("A built-in race already has this name.");
@@ -110,6 +119,8 @@ export function saveCourse(file: CourseFile): string {
     else unregisterRace(id);
     throw new Error("This browser has no room left for the course. Delete a saved course and try again.");
   }
+  // Without its recordings a course still works, so a full disk is no reason to refuse it
+  void (clips ? saveClips(id, clips) : deleteClips(id)).catch(() => {});
   publish([...others, { id, file }]);
   return id;
 }
@@ -118,6 +129,7 @@ export function deleteCourse(id: string): void {
   const file = getSavedCourses().find((c) => c.id === id)?.file;
   if (!file) return;
   localStorage.removeItem(KEY_PREFIX + id);
+  void deleteClips(id).catch(() => {});
   if (file.type === "race") unregisterRace(id);
   else forgetZwiftWorkout(file.course.id);
   publish(getSavedCourses().filter((c) => c.id !== id));

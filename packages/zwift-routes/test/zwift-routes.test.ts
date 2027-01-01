@@ -32,7 +32,6 @@ describe("generateRouteWorkout", () => {
           if (i) expect(s.fromKm).toBeCloseTo(w.steps[i - 1]!.toKm, 6);
         });
         expect(w.lowestReserve).toBeGreaterThan(0.1);
-        expect(w.story.length).toBeGreaterThan(3);
       }
     });
 
@@ -73,7 +72,6 @@ describe("riding with the guide", () => {
     let seed = 7;
     const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let worst = 0;
-    const heard: string[] = [];
     let last = -1;
     w.samples.forEach((s, t) => {
       const speed = Math.round((s.km - (w.samples[t - 1]?.km ?? 0)) * 3600);
@@ -81,12 +79,10 @@ describe("riding with the guide", () => {
       const shown = Math.floor(s.km * 10) / 10 + (chance() < 0.02 ? 8 : 0);
       const v = ride.take(lost ? {} : { distanceKm: shown, speedKmh: speed, power: s.targetW }, 1);
       if (!v) return;
-      if (v.now.beat) heard.push(v.now.beat.text);
       if (v.index !== last && last >= 0 && !v.done) worst = Math.max(worst, Math.abs(s.km - v.step.fromKm));
       last = v.index;
     });
     expect(worst).toBeLessThan(0.13);
-    expect(heard.length).toBeGreaterThan(w.story.length * 0.8);
   });
 
   it("lowers the target when a climb takes too long, and not when it goes to plan", () => {
@@ -111,6 +107,20 @@ describe("riding with the guide", () => {
     };
     expect(run(1)).toBe(0);
     expect(run(2)).toBeGreaterThan(60);
+  });
+
+  it("stays within 15 m of the rider, although Zwift cuts its distance off", () => {
+    for (const start of [5, 5.03, 5.06, 5.09]) {
+      const o = new Odometer();
+      let worst = 0;
+      for (let t = 0; t < 300; t++) {
+        const km = start + t * 0.009;
+        // Read half a second late
+        const at = o.update(Math.floor((km - 0.0045) * 10 + 1e-6) / 10, 32.4, 1)!;
+        if (t > 15) worst = Math.max(worst, Math.abs(at - km));
+      }
+      expect(worst).toBeLessThan(0.015);
+    }
   });
 
   it("believes a far distance only after several readings", () => {

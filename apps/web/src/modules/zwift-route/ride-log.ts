@@ -1,5 +1,5 @@
 /** Every reading of the last ride, to find out what went wrong. Kept until the next ride or a reload. */
-export const rideLog: object[] = [];
+export const rideLog: Array<Record<string, unknown>> = [];
 
 export function startLog(): void {
   rideLog.length = 0;

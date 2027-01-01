@@ -47,6 +47,6 @@ export { hardEfforts, SHOUT_BEFORE_END_S } from "./hard-efforts.js";
 export type { HardEffort } from "./hard-efforts.js";
 export { ShoutDeck, SHOUTS } from "./shouts.js";
 export type * from "./types.js";
-export { buildStory } from "./build-story.js";
-export { planRace } from "./race-story.js";
+export { buildStory, splitSentences } from "./build-story.js";
+export { gapWords, LINES as RACE_LINES, planRace, RIVALS, seeded } from "./race-story.js";
 export { spokenName } from "./radio-lines.js";

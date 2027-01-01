@@ -11,7 +11,7 @@ import type { CourseSkeleton, FitnessSignature } from "@wattlap/core";
 import type { CourseSample } from "@wattlap/course-model";
 import { climbIntensity, LEVELS } from "./levels.js";
 import { buildRoad, features, findClimbs, gradeAt, planAttacks, ride, secondAt, STEP_M, type Climb, type Road } from "./road.js";
-import { tellStory, type RoadAction } from "./story.js";
+import { ownLines } from "./story.js";
 import type { Level, RouteCourse, RouteOptions, RouteStep, RouteWorkout, StepKind } from "./types.js";
 
 export const DEFAULT_SYSTEM_WEIGHT_KG = 83;
@@ -76,7 +76,11 @@ export function generateRouteWorkout(course: RouteCourse, options: RouteOptions)
     steps,
     samples,
     profile: road.altitude.filter((_, i) => (i * STEP_M) % 100 === 0),
-    story: tellStory({ course, road, steps, samples, log, athlete, seed, actions: placed.actions }),
+    story: ownLines(course, road, samples, log, seed),
+    surfaces: Array.from({ length: road.laps }, (_, lap) =>
+      (course.surfaces ?? []).map((s) => ({ fromKm: s.from_km + (lap * road.lapM) / 1000, toKm: s.to_km + (lap * road.lapM) / 1000, type: s.type })),
+    ).flat(),
+    seed,
   };
 }
 
@@ -234,11 +238,10 @@ const LABELS: Array<[string, string]> = [
 ];
 
 /** Gives every step of the workout a place on the road */
-function tieToRoad(road: Road, { timeline, layout, power }: Attempt, athlete: FitnessSignature, level: Level, kg: number): { steps: RouteStep[]; actions: RoadAction[] } {
+function tieToRoad(road: Road, { timeline, layout, power }: Attempt, athlete: FitnessSignature, level: Level, kg: number): { steps: RouteStep[] } {
   const log = ride(road, (_, t) => power[t] ?? 0.6 * athlete.CP, kg);
   const metres = (t: number) => (t <= 0 ? 0 : log.at[Math.min(log.at.length, t) - 1]!);
   const pieces: Array<{ from: number; to: number; watts: number; kind: StepKind; label: string; gradePct?: number }> = [];
-  const actions: RoadAction[] = [];
   let t = 0;
   for (const e of timeline.events) {
     const id = e.event_id ?? "";
@@ -246,7 +249,6 @@ function tieToRoad(road: Road, { timeline, layout, power }: Attempt, athlete: Fi
     const profile = e.power_profile;
     if (!climb) {
       const label = e.event_type === "inter-sector-transition" ? "Easy before the climb" : (LABELS.find(([k]) => id.replace(/^injected_\d+_/, "").startsWith(k))?.[1] ?? "Steady");
-      if (id) actions.push({ eventId: id, metres: metres(t) });
       for (let i = 0; i < profile.length; ) {
         let j = i;
         while (j < profile.length && Math.abs(profile[j]! - profile[i]!) <= 5) j++;
@@ -298,7 +300,7 @@ function tieToRoad(road: Road, { timeline, layout, power }: Attempt, athlete: Fi
   });
   // Slivers of road under a metre were left out
   steps.forEach((s, i) => (s.toKm = steps[i + 1]?.fromKm ?? road.lengthM / 1000));
-  return { steps, actions };
+  return { steps };
 }
 
 const MIN_SPRINT_M = 100;

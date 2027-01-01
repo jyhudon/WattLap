@@ -16,6 +16,17 @@ export interface CourseSource {
   url?: string;
 }
 
+/**
+ * The radio of this course. Everything the director says on any course is in
+ * WattLap already. This holds what only this course needs.
+ */
+export interface CourseRadio {
+  /** Other ways to say a text of this file, by the text itself. One is picked for each ride. */
+  other_ways?: Record<string, string[]>;
+  /** One MP3 in base64 for each sentence. Made by tools/radio-voice/record-course.py, never by hand. */
+  clips?: { director?: Record<string, string>; commentator?: Record<string, string> };
+}
+
 // ─── Zwift route ────────────────────────────────────────────────────────────
 
 export interface ZwiftFeature {
@@ -57,6 +68,7 @@ export interface ZwiftCourse {
   features: ZwiftFeature[];
   surfaces?: ZwiftSurface[];
   story?: { premise: string; lines: ZwiftStoryLine[] };
+  radio?: CourseRadio;
   source: CourseSource;
 }
 
@@ -88,6 +100,7 @@ export interface RaceCourse extends RawRaceBlueprint {
   is_lap?: boolean;
   /** Team radio at the start of each lap. The last one is for the last lap. */
   lap_messages?: string[];
+  radio?: CourseRadio;
   measured?: {
     profile?: HeightProfile & { source: CourseSource };
     features?: SourcedFeature[];

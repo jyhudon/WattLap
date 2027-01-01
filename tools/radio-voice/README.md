@@ -32,3 +32,14 @@ python tools/radio-voice/make-clips.py all-lines.json --model kokoro-v1.0.onnx -
 ```
 
 `names.json` says how she pronounces names.
+
+## One course file
+
+A course file, pro race or Zwift route, can carry its own recordings in `radio.clips`. Only what WattLap has not recorded already goes in: the notes of that course, their `radio.other_ways`, and the names of its climbs and sprints.
+
+```bash
+npm run build
+python tools/radio-voice/record-course.py my-course.json --work some-folder --kokoro kokoro-v1.0.onnx --voices voices-v1.0.bin
+```
+
+Count on two to five minutes for each minute of speech without a graphics card. Keep course files out of this repository.

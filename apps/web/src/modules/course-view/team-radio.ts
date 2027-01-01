@@ -1,5 +1,6 @@
 /** Speaks story beats over the team radio. */
 import { RADIO_CHECK, radioLines, ShoutDeck, type RadioLine, type StoryBeat } from "@wattlap/course-model";
+import { loadClips } from "@/lib/course-clips";
 import clips from "./radio-clips.json";
 import { transmit, type Transmission } from "./radio-sound";
 
@@ -21,14 +22,27 @@ export class TeamRadio {
   private playing?: Transmission;
   /** Goes up with every message, so that a late one knows it was replaced */
   private turn = 0;
+  /** Recordings that came with the rider's own courses */
+  private own: Awaited<ReturnType<typeof loadClips>> = { director: {}, commentator: {} };
+  private ready = loadClips().then((found) => void (this.own = found));
 
   /** Fetches the clips of a beat ahead of time */
-  prepare(beat: StoryBeat): void {
+  async prepare(beat: StoryBeat): Promise<void> {
+    await this.ready;
     for (const line of radioLines(beat)) void this.load(line)?.catch(() => {});
   }
 
   say(beat: StoryBeat): Promise<void> {
     return this.send(radioLines(beat));
+  }
+
+  /** Whether the director has recorded this sentence */
+  knows = (text: string): boolean => text in files.director || text in this.own.director;
+
+  /** Says sentences of the director one after another. Nothing is said when one has no recording. */
+  sayLines(texts: string[]): Promise<void> {
+    if (!texts.length || !texts.every(this.knows)) return Promise.resolve();
+    return this.send(texts.map((text) => ({ voice: "director" as const, text })));
   }
 
   /** A shout for the last seconds of a hard effort. It cuts off what is being said. */
@@ -54,11 +68,12 @@ export class TeamRadio {
   }
 
   private load({ voice, text }: RadioLine): Promise<AudioBuffer> | undefined {
-    const file = files[voice][text];
+    const own = this.own[voice][text];
+    const file = files[voice][text] ?? (own && `${voice}:${text}`);
     if (!file) return undefined;
     let clip = this.loaded.get(file);
     if (!clip) {
-      clip = fetch(`/radio/${file}.mp3`).then(async (r) => {
+      clip = fetch(files[voice][text] ? `/radio/${file}.mp3` : `data:audio/mpeg;base64,${own}`).then(async (r) => {
         if (!r.ok) throw new Error(`Radio clip ${file}: ${r.status}`);
         return this.ctx.decodeAudioData(await r.arrayBuffer());
       });
@@ -72,8 +87,10 @@ export class TeamRadio {
     this.stop();
     const turn = this.turn;
     void this.ctx.resume();
+    await this.ready;
+    if (turn !== this.turn) return;
     const wanted = lines.map((l) => this.load(l));
-    // A race file of the rider's own has no recordings
+    // A race file of the rider's own may come without recordings
     const ready = wanted.includes(undefined) ? undefined : await Promise.all(wanted).catch(() => undefined);
     if (turn !== this.turn) return;
     if (ready) this.playing = transmit(this.ctx, ready as AudioBuffer[], this.ctx.currentTime + 0.05);

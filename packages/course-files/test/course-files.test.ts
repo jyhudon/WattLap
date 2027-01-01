@@ -178,3 +178,18 @@ describe("GPX", () => {
     expect(() => profileFromGpx(gpx(points))).toThrow(/no track with heights/);
   });
 });
+
+describe("radio", () => {
+  const withRadio = (radio: unknown) => parseCourse({ ...realAmstel(), radio });
+
+  it("keeps recordings and other ways to say a text", () => {
+    const radio = { other_ways: { "Easy now.": ["Calm now."] }, clips: { director: { "Easy now.": "SUQz" }, commentator: {} } };
+    const parsed = withRadio(radio);
+    expect(parsed.ok && parsed.file.course.radio).toEqual(radio);
+  });
+
+  it("refuses what is no recording", () => {
+    for (const radio of ["x", { clips: [] }, { clips: { director: { a: "https://example.org/a.mp3" } } }, { clips: { director: { a: "" } } }, { other_ways: { a: "b" } }])
+      expect(withRadio(radio).ok, JSON.stringify(radio)).toBe(false);
+  });
+});

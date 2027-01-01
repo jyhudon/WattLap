@@ -72,12 +72,24 @@ export function fitToRide(text: string, unridden: Set<string>, isOrder = true): 
 /** Said when the race file has nothing that fits */
 export const DEFAULT_LINES = { feature: "Coming up.", finish: "The line." };
 
+/** Other ways to say a text, by the text itself. A course file brings its own in radio.other_ways. */
+export type OtherWays = Record<string, string[]>;
+
+export const otherWaysOf = (blueprint: RawRaceBlueprint | undefined): OtherWays | undefined =>
+  (blueprint as { radio?: { other_ways?: OtherWays } } | undefined)?.radio?.other_ways;
+
+export const noteWays = (name: string, note: string, otherWays?: OtherWays): string[] => [
+  note,
+  ...(NOTE_VARIANTS[name] ?? []),
+  ...(otherWays?.[note] ?? []),
+];
+
 /**
  * One way to say a note: the race file's own words, or another version.
  * It depends on the seed alone, so the race itself stays the same.
  */
-export function wordNote(name: string, note: string, seed: number): string {
-  const ways = [note, ...(NOTE_VARIANTS[name] ?? [])];
+export function wordNote(name: string, note: string, seed: number, otherWays?: OtherWays): string {
+  const ways = noteWays(name, note, otherWays);
   let mix = seed >>> 0;
   for (const c of name) mix = Math.imul(mix ^ c.charCodeAt(0), 0x01000193) >>> 0;
   mix = (mix ^ (mix >>> 15)) >>> 0;
@@ -94,7 +106,7 @@ export function buildStory(
 ): StoryBeat[] {
   const unridden = unriddenWords(course);
   const fit = (name: string, note: string) =>
-    fitToRide(wordNote(name, note, storySeed), unridden) || fitToRide(note, unridden);
+    fitToRide(wordNote(name, note, storySeed, otherWaysOf(blueprint)), unridden) || fitToRide(note, unridden);
   const candidates: Candidate[] = [];
   const add = (order: number, beat: StoryBeat, latestS = beat.atS + MAX_DELAY_S) => {
     if (beat.text) candidates.push({ ...beat, order, latestS, say: () => beat.text });

@@ -67,6 +67,7 @@ function parseRace(json: Record<string, unknown>): ParseResult {
       }
     }
   }
+  checkRadio(json.radio, errors);
   if (errors.length > 0) return { ok: false, errors };
   const course = json as unknown as RaceCourse;
   return { ok: true, file: { type: "race", name: course.race_name.trim(), course } };
@@ -126,9 +127,30 @@ function parseZwift(json: Record<string, unknown>): ParseResult {
         }
       });
   }
+  checkRadio(json.radio, errors);
   if (errors.length > 0) return { ok: false, errors };
   const course = json as unknown as ZwiftCourse;
   return { ok: true, file: { type: "zwift_route", name: course.name.trim(), course } };
+}
+
+const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/;
+
+function checkRadio(radio: unknown, errors: string[]): void {
+  if (radio === undefined) return;
+  if (!isObject(radio)) return void errors.push("radio must be an object");
+  const { other_ways: ways, clips } = radio;
+  if (ways !== undefined && !(isObject(ways) && Object.values(ways).every(isTextList))) {
+    errors.push("radio.other_ways must give a list of texts for each text");
+  }
+  if (clips === undefined) return;
+  if (!isObject(clips)) return void errors.push("radio.clips must be an object");
+  for (const voice of ["director", "commentator"]) {
+    const list = clips[voice];
+    if (list === undefined) continue;
+    if (!isObject(list) || !Object.values(list).every((c) => isText(c) && BASE64.test(c))) {
+      errors.push(`radio.clips.${voice} must hold one base64 MP3 for each sentence`);
+    }
+  }
 }
 
 function checkStretch(v: Record<string, unknown>, at: string, errors: string[]): void {
